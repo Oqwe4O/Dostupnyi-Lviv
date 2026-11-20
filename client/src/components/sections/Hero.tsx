@@ -1,0 +1,40 @@
+import { useNavigate } from 'react-router-dom';
+import { Button } from '../ui/Button.tsx';
+import styles from '../../styles/sections/Hero.module.css';
+import { StatCard } from '../ui/StatCard';
+import plusIcon from '../../assets/icons/plus-white.svg';
+import imageIcon from '../../assets/icons/image.svg';
+import checkIcon from '../../assets/icons/check-good.svg';
+import crossIcon from '../../assets/icons/x-bad.svg';
+
+function Hero() {
+
+    const navigate = useNavigate();
+
+    return (
+        <>
+            <section className={styles.hero} aria-labelledby="hero-title">
+                <div>
+                <p className={styles.overline}>Курс «Інклюзія без ілюзії» · УКУ</p>
+                <h1 id="hero-title">Як у Львові з доступністю?</h1>
+                <p className={styles.lead}>
+                    Збираємо вдалі й невдалі рішення для людей з інвалідністю, батьків з візочками та
+                    літніх людей. Дивіться приклади, тисніть «Корисно» і додавайте свої.
+                </p>
+                <div className={styles.actions}>
+                    <Button variant="primary" text="Додати приклад" icon={plusIcon} onClick={() => { navigate('/add'); }} />
+                    <Button variant="secondary" text="Як це працює" onClick={() => { navigate('/about'); }} />
+                </div>
+                </div>
+
+                <div className={styles.stats}>
+                    <StatCard icon={imageIcon} value={24} label="прикладів у каталозі" variant="neutral" />
+                    <StatCard icon={checkIcon} value={15} label="вдалих рішень" variant="good" />
+                    <StatCard icon={crossIcon} value={9} label="невдалих рішень" variant="bad" />
+                </div>
+            </section>
+        </>
+    )
+}
+
+export default Hero;

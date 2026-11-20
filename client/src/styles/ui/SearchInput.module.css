@@ -1,0 +1,45 @@
+.search {
+  position: relative;
+  width: 300px;
+}
+
+/* Іконка лупи всередині поля, зліва */
+.icon {
+  position: absolute;
+  top: 50%;
+  left: var(--space-12);
+  width: 20px;
+  height: 20px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.input {
+  width: 100%;
+  height: 44px;
+  padding: 0 var(--space-12) 0 40px;
+  background-color: var(--color-surface-card);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  color: var(--color-text-primary);
+  transition: border-color 0.15s ease;
+
+  &::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  &:hover {
+    border-color: var(--color-text-secondary);
+  }
+
+  &:focus-visible {
+    border-color: var(--color-border-focus);
+  }
+}
+
+@media (max-width: 768px) {
+  .search {
+    width: 100%;
+  }
+}

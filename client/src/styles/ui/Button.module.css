@@ -1,0 +1,85 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px; /* зона натискання 44px */
+  padding: 0 20px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  /* Рамка, коли дійшли до кнопки клавішею Tab */
+  &:focus-visible {
+    outline: 3px solid var(--color-border-focus);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Рядок 1 у Figma */
+.primary {
+  background-color: var(--color-brand-primary);
+  color: var(--color-text-on-brand);
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-brand-primary-hover);
+  }
+
+  &:active:not(:disabled) {
+    background-color: var(--color-brand-primary-pressed);
+  }
+
+  &:disabled {
+    background-color: var(--color-surface-subtle);
+    color: var(--color-text-disabled);
+  }
+}
+
+/* Рядок 2 у Figma */
+.secondary {
+  background-color: var(--color-surface-card);
+  border-color: var(--color-brand-primary);
+  color: var(--color-brand-primary);
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-brand-wash);
+  }
+
+  &:active:not(:disabled) {
+    background-color: var(--color-brand-tint);
+  }
+
+  &:disabled {
+    border-color: var(--color-border-default);
+    color: var(--color-text-disabled);
+  }
+}
+
+/* Рядок 3 у Figma */
+.ghost {
+  background-color: transparent;
+  color: var(--color-brand-primary);
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-brand-wash);
+  }
+
+  &:active:not(:disabled) {
+    background-color: var(--color-brand-tint);
+  }
+
+  &:disabled {
+    color: var(--color-text-disabled);
+  }
+}
