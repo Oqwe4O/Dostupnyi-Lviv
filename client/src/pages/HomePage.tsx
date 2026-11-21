@@ -1,12 +1,12 @@
-import styles from '../styles/pages/HomePage.module.css';
+import styles from '../styles/pages/HomePage.module.scss';
 import Hero from '../components/sections/Hero.tsx';
 import ExamplesCatalog from '../components/sections/ExamplesCatalog.tsx';
 
 export function HomePage() {
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <Hero />
       <ExamplesCatalog />
-    </main>
+    </div>
   );
 }

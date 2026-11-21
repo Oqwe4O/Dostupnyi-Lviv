@@ -1,5 +1,4 @@
-/* Глобальні стилі: скидання браузерних відступів, шрифт, заголовки.
-   Розміри тексту взяті з текстових стилів у Figma (DL/H1, DL/Body/…) */
+@use 'mixins' as *;
 
 *,
 *::before,
@@ -24,21 +23,18 @@ p {
   margin: 0;
 }
 
-/* DL/H1 */
 h1 {
   font-size: 30px;
   line-height: 36px;
   font-weight: 700;
 }
 
-/* DL/H2 */
 h2 {
   font-size: 22px;
   line-height: 28px;
   font-weight: 600;
 }
 
-/* DL/H3 */
 h3 {
   font-size: 18px;
   line-height: 24px;
@@ -54,14 +50,11 @@ img {
   max-width: 100%;
 }
 
-/* Кнопки й поля за замовчуванням не наслідують шрифт сторінки */
 button,
 input {
   font: inherit;
 }
 
-/* Рамка фокусу для всього, до чого можна дійти клавішею Tab */
 :focus-visible {
-  outline: 3px solid var(--color-border-focus);
-  outline-offset: 2px;
+  @include focus-ring;
 }

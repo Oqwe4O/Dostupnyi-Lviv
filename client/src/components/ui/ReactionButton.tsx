@@ -1,4 +1,4 @@
-import styles from '../../styles/ui/ReactionButton.module.css';
+import styles from '../../styles/ui/ReactionButton.module.scss';
 import thumbIcon from '../../assets/icons/thumb.svg';
 import thumbActiveIcon from '../../assets/icons/thumb-brand.svg';
 

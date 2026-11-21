@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import './styles/global/tokens.css'
-import './styles/global/global.css'
+import './styles/global/tokens.scss'
+import './styles/global/global.scss'
 import App from './App.tsx'
 
 createRoot(document.getElementById('root')!).render(

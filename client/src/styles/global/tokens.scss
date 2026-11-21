@@ -1,34 +1,25 @@
-/* Токени з Figma («Доступний Львів — UI-kit»).
-   Назви збігаються з Code syntax змінних у Figma: color/brand/primary → --color-brand-primary.
-   У компонентах пиши тільки var(--…), ніколи не #7F1716 руками. */
-
 :root {
-  /* Бренд (бордовий УКУ) */
   --color-brand-primary: #7f1716;
   --color-brand-primary-hover: #9a1e1c;
   --color-brand-primary-pressed: #5e1110;
   --color-brand-tint: #f6e8e8;
   --color-brand-wash: #fbf4f4;
 
-  /* Текст */
   --color-text-primary: #222222;
   --color-text-secondary: #444444;
   --color-text-muted: #6a6a6a;
   --color-text-on-brand: #ffffff;
   --color-text-disabled: #8a8580;
 
-  /* Поверхні */
   --color-surface-background: #f7f5f4;
   --color-surface-card: #ffffff;
   --color-surface-subtle: #f1eeec;
   --color-surface-skeleton: #e3dedc;
 
-  /* Рамки */
   --color-border-default: #e3dedc;
   --color-border-strong: #8a8580;
   --color-border-focus: #4054b2;
 
-  /* Статуси */
   --color-status-good: #1b7a43;
   --color-status-good-tint: #e2f2e8;
   --color-status-bad: #b54708;
@@ -36,7 +27,6 @@
   --color-status-info: #4054b2;
   --color-status-info-tint: #eceef8;
 
-  /* Відступи */
   --space-4: 4px;
   --space-8: 8px;
   --space-12: 12px;
@@ -47,11 +37,9 @@
   --space-48: 48px;
   --space-64: 64px;
 
-  /* Радіуси */
   --radius-sm: 2px;
   --radius-md: 4px;
   --radius-full: 999px;
 
-  /* Шрифт */
   --font-sans: 'Fira Sans', system-ui, sans-serif;
 }

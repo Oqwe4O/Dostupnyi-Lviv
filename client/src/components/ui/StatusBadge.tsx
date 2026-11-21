@@ -1,4 +1,4 @@
-import styles from '../../styles/ui/StatusBadge.module.css';
+import styles from '../../styles/ui/StatusBadge.module.scss';
 import checkIcon from '../../assets/icons/check-white.svg';
 import crossIcon from '../../assets/icons/x-white.svg';
 

@@ -1,6 +1,6 @@
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { Button } from '../ui/Button.tsx';
-import styles from '../../styles/sections/Hero.module.css';
+import styles from '../../styles/sections/Hero.module.scss';
 import { StatCard } from '../ui/StatCard';
 import plusIcon from '../../assets/icons/plus-white.svg';
 import imageIcon from '../../assets/icons/image.svg';
@@ -22,7 +22,7 @@ function Hero() {
                     літніх людей. Дивіться приклади, тисніть «Корисно» і додавайте свої.
                 </p>
                 <div className={styles.actions}>
-                    <Button variant="primary" text="Додати приклад" icon={plusIcon} onClick={() => { navigate('/add'); }} />
+                    <Button variant="primary" text="Запропонувати приклад" icon={plusIcon} onClick={() => { navigate('/add'); }} />
                     <Button variant="secondary" text="Як це працює" onClick={() => { navigate('/about'); }} />
                 </div>
                 </div>

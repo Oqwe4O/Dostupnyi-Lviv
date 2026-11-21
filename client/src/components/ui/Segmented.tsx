@@ -1,4 +1,4 @@
-import styles from '../../styles/ui/Segmented.module.css';
+import styles from '../../styles/ui/Segmented.module.scss';
 
 interface SegmentedProps {
     status: 'all' | 'good' | 'bad';

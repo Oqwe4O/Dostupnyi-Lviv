@@ -1,4 +1,4 @@
-import styles from '../../styles/ui/StatCard.module.css';
+import styles from '../../styles/ui/StatCard.module.scss';
 
 interface StatCardProps {
     icon: string;

@@ -1,25 +1,31 @@
+@use '../global/mixins' as *;
+
 .hero {
   display: grid;
   grid-template-columns: 1fr 476px;
   gap: var(--space-64);
   align-items: center;
 
-  /* На головній заголовок більший, ніж звичайний H1 */
   h1 {
     margin-bottom: var(--space-16);
     font-size: 44px;
     line-height: 52px;
   }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: var(--space-32);
+
+    h1 {
+      font-size: 30px;
+      line-height: 36px;
+    }
+  }
 }
 
-/* DL/Overline */
 .overline {
   margin-bottom: var(--space-12);
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  @include overline;
   color: var(--color-brand-primary);
 }
 
@@ -39,17 +45,4 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-12);
-}
-
-/* Мобілка: усе в одну колонку, як на M01 */
-@media (max-width: 768px) {
-  .hero {
-    grid-template-columns: 1fr;
-    gap: var(--space-32);
-
-    h1 {
-      font-size: 30px;
-      line-height: 36px;
-    }
-  }
 }

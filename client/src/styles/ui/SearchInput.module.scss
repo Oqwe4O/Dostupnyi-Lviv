@@ -1,9 +1,14 @@
+@use '../global/mixins' as *;
+
 .search {
   position: relative;
   width: 300px;
+
+  @include mobile {
+    width: 100%;
+  }
 }
 
-/* Іконка лупи всередині поля, зліва */
 .icon {
   position: absolute;
   top: 50%;
@@ -35,11 +40,5 @@
 
   &:focus-visible {
     border-color: var(--color-border-focus);
-  }
-}
-
-@media (max-width: 768px) {
-  .search {
-    width: 100%;
   }
 }

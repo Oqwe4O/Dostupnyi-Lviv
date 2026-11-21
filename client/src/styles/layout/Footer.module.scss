@@ -1,0 +1,92 @@
+@use '../global/mixins' as *;
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-24) var(--space-48);
+  padding: var(--space-20) max(80px, calc((100% - 1120px) / 2));
+  background-color: var(--color-brand-primary-pressed);
+  color: var(--color-text-on-brand);
+
+  @include tablet {
+    padding: var(--space-20) var(--space-24);
+  }
+
+  @include mobile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+    padding: var(--space-32) var(--space-20);
+  }
+}
+
+.about {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+
+  @include mobile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-12);
+  }
+}
+
+.logo {
+  height: 40px;
+  width: auto;
+
+  @include mobile {
+    height: 48px;
+  }
+}
+
+.credit {
+  max-width: 300px;
+  font-size: 14px;
+  line-height: 20px;
+
+  @include mobile {
+    max-width: none;
+  }
+}
+
+.title {
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px var(--space-12);
+  margin-top: 6px;
+
+  @include mobile {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.note {
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.link {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-on-brand);
+  text-underline-offset: 3px;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  &:focus-visible {
+    outline-color: var(--color-text-on-brand);
+  }
+}

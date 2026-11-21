@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import styles from '../../styles/ui/ExampleCard.module.css';
+import { Link } from 'react-router';
+import styles from '../../styles/ui/ExampleCard.module.scss';
 import { StatusBadge } from './StatusBadge';
 import { ReactionButton } from './ReactionButton';
 import type { Example } from '../../features/examples/mock';

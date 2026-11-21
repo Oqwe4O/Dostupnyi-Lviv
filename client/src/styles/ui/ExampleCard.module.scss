@@ -1,7 +1,9 @@
+@use '../global/mixins' as *;
+
 .card {
   display: flex;
   flex-direction: column;
-  height: 100%; /* картки в одному ряду однакової висоти */
+  height: 100%;
   background-color: var(--color-surface-card);
   border: 1px solid var(--color-border-default);
   border-radius: var(--radius-md);
@@ -14,7 +16,6 @@
   }
 }
 
-/* ── Фото ─────────────────────────────── */
 .photo {
   position: relative;
   height: 176px;
@@ -50,7 +51,6 @@
   left: var(--space-12);
 }
 
-/* ── Текст ────────────────────────────── */
 .body {
   display: flex;
   flex-direction: column;
@@ -58,14 +58,9 @@
   padding: var(--space-16);
 }
 
-/* DL/Overline */
 .category {
   margin-bottom: var(--space-8);
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  @include overline;
   color: var(--color-brand-primary);
 }
 
@@ -96,13 +91,12 @@
   height: 16px;
 }
 
-/* ── Низ картки ───────────────────────── */
 .footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-12);
-  margin-top: auto; /* притискає кнопки донизу, навіть якщо опис короткий */
+  margin-top: auto;
   padding-top: var(--space-16);
 }
 

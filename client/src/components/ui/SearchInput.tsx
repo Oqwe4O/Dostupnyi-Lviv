@@ -1,4 +1,4 @@
-import styles from '../../styles/ui/SearchInput.module.css';
+import styles from '../../styles/ui/SearchInput.module.scss';
 import searchIcon from '../../assets/icons/search-muted.svg';
 
 interface SearchInputProps {

@@ -1,0 +1,21 @@
+import styles from '../../styles/layout/Footer.module.scss';
+import logo from '../../assets/logo/ucu-logo-white.svg';
+
+export function Footer() {
+    return (
+        <footer className={styles.footer}>
+            <div className={styles.about}>
+                <img src={logo} alt="Український католицький університет" className={styles.logo} />
+                <p className={styles.credit}>Проєкт студентів УКУ в межах курсу «Інклюзія без ілюзії», 2026.</p>
+            </div>
+
+            <div className={styles.feedback}>
+                <h2 className={styles.title}>Знайшли барʼєр на сайті?</h2>
+                <div className={styles.contact}>
+                    <a href="mailto:team@example.org" className={styles.link}>Напишіть команді: team@example.org</a>
+                    <p className={styles.note}>Відповідаємо протягом кількох днів.</p>
+                </div>
+            </div>
+        </footer>
+    );
+}

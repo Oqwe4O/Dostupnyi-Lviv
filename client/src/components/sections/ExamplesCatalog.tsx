@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { mockExamples } from '../../features/examples/mock';
 import { CATEGORIES } from '../../features/examples/data';
-import styles from '../../styles/sections/ExamplesCatalog.module.css';
+import styles from '../../styles/sections/ExamplesCatalog.module.scss';
 import SearchInput from '../ui/SearchInput.tsx';
 import Segmented from '../ui/Segmented.tsx';
 import CategoriesList from '../ui/CategoriesList.tsx';

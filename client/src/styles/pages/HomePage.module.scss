@@ -1,20 +1,18 @@
+@use '../global/mixins' as *;
+
 .page {
   display: flex;
   flex-direction: column;
-  gap: var(--space-48); /* відступ між Hero і каталогом */
+  gap: var(--space-48);
   max-width: 1280px;
   margin: 0 auto;
   padding: var(--space-48) 80px var(--space-64);
-}
 
-@media (max-width: 1024px) {
-  .page {
+  @include tablet {
     padding: var(--space-32) var(--space-24) var(--space-48);
   }
-}
 
-@media (max-width: 768px) {
-  .page {
+  @include mobile {
     gap: var(--space-32);
     padding: var(--space-24) var(--space-20) var(--space-48);
   }

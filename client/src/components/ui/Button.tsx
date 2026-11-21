@@ -1,4 +1,4 @@
-import styles from '../../styles/ui/Button.module.css';
+import styles from '../../styles/ui/Button.module.scss';
 
 interface ButtonProps {
     variant: 'primary' | 'secondary' | 'ghost';

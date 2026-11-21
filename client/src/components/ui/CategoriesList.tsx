@@ -1,4 +1,4 @@
-import styles from '../../styles/ui/CategoriesList.module.css';
+import styles from '../../styles/ui/CategoriesList.module.scss';
 
 interface CategoriesProps {
     categories: string[];
