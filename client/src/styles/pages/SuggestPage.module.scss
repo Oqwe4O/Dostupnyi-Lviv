@@ -1,0 +1,179 @@
+@use '../global/mixins' as *;
+
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--space-24) 80px var(--space-64);
+
+  @include tablet {
+    padding: var(--space-16) var(--space-24) var(--space-48);
+  }
+
+  @include mobile {
+    padding: var(--space-12) var(--space-20) var(--space-48);
+  }
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 680px) minmax(0, 536px);
+  justify-content: space-between;
+  gap: var(--space-64);
+  align-items: start;
+  margin-top: var(--space-16);
+
+  @include tablet {
+    grid-template-columns: 1fr;
+    gap: var(--space-32);
+  }
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-24);
+
+  h1 {
+    font-size: 48px;
+    line-height: 56px;
+
+    @include mobile {
+      font-size: 30px;
+      line-height: 36px;
+    }
+  }
+
+  @include mobile {
+    gap: var(--space-20);
+  }
+}
+
+.lead {
+  color: var(--color-text-secondary);
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  gap: var(--space-16);
+}
+
+.number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-brand-primary);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-on-brand);
+
+  @include mobile {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+}
+
+.stepTitle {
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.stepText {
+  margin-top: 4px;
+  color: var(--color-text-secondary);
+
+  @include mobile {
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
+
+.formButton {
+  @include mobile {
+    width: 100%;
+  }
+}
+
+.criteriaLink {
+  color: var(--color-text-secondary);
+
+  a {
+    font-weight: 600;
+    text-underline-offset: 3px;
+  }
+}
+
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-24);
+  background-color: var(--color-surface-card);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+
+  @include mobile {
+    padding: var(--space-16);
+  }
+}
+
+.asideTitle {
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  aspect-ratio: 16 / 10;
+  background-color: var(--color-surface-skeleton);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: var(--color-text-muted);
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.placeholderIcon {
+  width: 32px;
+  height: 32px;
+}
+
+.caption {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-text-muted);
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.tips {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin: 0;
+  padding-left: var(--space-20);
+  font-size: 14px;
+  line-height: 20px;
+}

@@ -1,3 +1,5 @@
+@use '../global/mixins' as *;
+
 .statCard {
   display: flex;
   align-items: center;
@@ -6,6 +8,13 @@
   background-color: var(--color-surface-card);
   border: 1px solid var(--color-border-default);
   border-radius: var(--radius-md);
+
+  @include mobile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-8);
+    padding: var(--space-16);
+  }
 }
 
 .iconWrapper {
@@ -29,6 +38,10 @@
 
 .good {
   background-color: var(--color-status-good-tint);
+}
+
+.partial {
+  background-color: var(--color-status-partial-tint);
 }
 
 .bad {

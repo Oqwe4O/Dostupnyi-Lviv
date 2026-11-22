@@ -22,13 +22,10 @@ export function Header() {
             <nav aria-label="Основна навігація">
                 <ul className={styles.list}>
                     <li className={styles.desktopOnly}>
-                        <NavLink to="/examples" className={styles.link}>Приклади</NavLink>
+                        <NavLink to="/criteria" className={styles.link}>Як оцінюємо</NavLink>
                     </li>
                     <li>
                         <NavLink to="/about" className={styles.link}>Про проєкт</NavLink>
-                    </li>
-                    <li className={styles.desktopOnly}>
-                        <NavLink to="/accessibility" className={styles.link}>Доступність сайту</NavLink>
                     </li>
                     <li className={styles.desktopOnly}>
                         <Link to="/add" className={`${buttonStyles.button} ${buttonStyles.primary} ${styles.cta}`}>

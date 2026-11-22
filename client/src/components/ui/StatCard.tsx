@@ -4,7 +4,7 @@ interface StatCardProps {
     icon: string;
     value: number;
     label: string;
-    variant: 'neutral' | 'good' | 'bad';
+    variant: 'neutral' | 'good' | 'partial' | 'bad';
 }
 
 export function StatCard({ icon, value, label, variant }: StatCardProps) {

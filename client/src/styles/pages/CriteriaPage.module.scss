@@ -1,0 +1,171 @@
+@use '../global/mixins' as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-48);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 56px 80px var(--space-64);
+
+  @include tablet {
+    padding: var(--space-32) var(--space-24) var(--space-48);
+  }
+
+  @include mobile {
+    gap: var(--space-32);
+    padding: var(--space-24) var(--space-20) var(--space-48);
+  }
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  max-width: 780px;
+
+  h1 {
+    font-size: 48px;
+    line-height: 56px;
+
+    @include mobile {
+      font-size: 30px;
+      line-height: 36px;
+    }
+  }
+}
+
+.overline {
+  @include overline;
+  color: var(--color-brand-primary);
+}
+
+.lead {
+  color: var(--color-text-secondary);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+  padding: var(--space-16) var(--space-20);
+  background-color: var(--color-surface-card);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+}
+
+.statusGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-24);
+
+  .card {
+    gap: var(--space-12);
+    padding: var(--space-20);
+  }
+
+  @include tablet {
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+  }
+}
+
+.statusText {
+  color: var(--color-text-secondary);
+}
+
+.rule {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  max-width: 780px;
+  padding: var(--space-20);
+  background-color: var(--color-surface-subtle);
+  border-radius: var(--radius-md);
+
+  h3 {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    margin: 0;
+    padding-left: var(--space-20);
+    color: var(--color-text-secondary);
+  }
+}
+
+.checkTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.critical {
+  padding: 2px 6px;
+  background-color: var(--color-brand-tint);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--color-brand-primary);
+}
+
+.note {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-muted);
+}
+
+.checks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+  }
+}
+
+.question {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-secondary);
+}
+
+.norm {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-text-muted);
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-16);
+
+  @include mobile {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

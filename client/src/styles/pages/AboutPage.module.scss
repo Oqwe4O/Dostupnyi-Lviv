@@ -1,0 +1,99 @@
+@use '../global/mixins' as *;
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 720px) minmax(0, 480px);
+  justify-content: space-between;
+  gap: var(--space-48);
+  align-items: start;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 56px 80px var(--space-64);
+
+  @include tablet {
+    grid-template-columns: 1fr;
+    padding: var(--space-32) var(--space-24) var(--space-48);
+  }
+
+  @include mobile {
+    gap: var(--space-32);
+    padding: var(--space-24) var(--space-20) var(--space-48);
+  }
+}
+
+.article {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+
+  h1 {
+    font-size: 48px;
+    line-height: 56px;
+
+    @include mobile {
+      font-size: 30px;
+      line-height: 36px;
+    }
+  }
+
+  h2 {
+    margin-top: var(--space-16);
+  }
+
+  p {
+    color: var(--color-text-secondary);
+  }
+}
+
+.overline {
+  @include overline;
+  color: var(--color-brand-primary);
+}
+
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-24);
+  background-color: var(--color-brand-wash);
+  border: 1px solid var(--color-brand-tint);
+  border-radius: var(--radius-md);
+
+  h2 {
+    font-size: 18px;
+    line-height: 24px;
+  }
+}
+
+.asideText {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-secondary);
+}
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: var(--space-8) 0 0;
+  padding: var(--space-16) 0 0;
+  border-top: 1px solid var(--color-brand-tint);
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-12);
+    font-size: 14px;
+    color: var(--color-text-secondary);
+  }
+}
+
+.statValue {
+  min-width: 28px;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  color: var(--color-brand-primary);
+}
+

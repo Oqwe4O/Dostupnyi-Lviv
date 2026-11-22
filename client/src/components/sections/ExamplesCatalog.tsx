@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { mockExamples } from '../../features/examples/mock';
+import type { Status } from '../../features/examples/mock';
 import { CATEGORIES } from '../../features/examples/data';
 import styles from '../../styles/sections/ExamplesCatalog.module.scss';
 import SearchInput from '../ui/SearchInput.tsx';
@@ -11,7 +12,7 @@ import { ExampleCard } from '../ui/ExampleCard.tsx';
 function ExamplesCatalog() {
 
     const [inputValue, setInputValue] = useState('');
-    const [status, setStatus] = useState<'all' | 'good' | 'bad'>('all');
+    const [status, setStatus] = useState<'all' | Status>('all');
     const [category, setCategory] = useState<string | null>(null);
 
     // Заглушка

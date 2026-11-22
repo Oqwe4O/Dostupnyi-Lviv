@@ -5,7 +5,9 @@ import { StatCard } from '../ui/StatCard';
 import plusIcon from '../../assets/icons/plus-white.svg';
 import imageIcon from '../../assets/icons/image.svg';
 import checkIcon from '../../assets/icons/check-good.svg';
+import partialIcon from '../../assets/icons/minus-partial.svg';
 import crossIcon from '../../assets/icons/x-bad.svg';
+import { mockStats } from '../../features/examples/mock';
 
 function Hero() {
 
@@ -28,9 +30,10 @@ function Hero() {
                 </div>
 
                 <div className={styles.stats}>
-                    <StatCard icon={imageIcon} value={24} label="прикладів у каталозі" variant="neutral" />
-                    <StatCard icon={checkIcon} value={15} label="вдалих рішень" variant="good" />
-                    <StatCard icon={crossIcon} value={9} label="невдалих рішень" variant="bad" />
+                    <StatCard icon={imageIcon} value={mockStats.total} label="прикладів у каталозі" variant="neutral" />
+                    <StatCard icon={checkIcon} value={mockStats.good} label="вдалих рішень" variant="good" />
+                    <StatCard icon={partialIcon} value={mockStats.partial} label="частково вдалих" variant="partial" />
+                    <StatCard icon={crossIcon} value={mockStats.bad} label="невдалих рішень" variant="bad" />
                 </div>
             </section>
         </>

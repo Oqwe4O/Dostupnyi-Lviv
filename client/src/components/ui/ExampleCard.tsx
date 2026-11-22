@@ -13,7 +13,6 @@ interface ExampleCardProps {
 }
 
 export function ExampleCard({ example }: ExampleCardProps) {
-    // Поки без сервера: лічильник живе лише в цій картці
     const [isReacted, setIsReacted] = useState(false);
     const count = example.reactions + (isReacted ? 1 : 0);
 
@@ -51,7 +50,6 @@ export function ExampleCard({ example }: ExampleCardProps) {
                         onClick={() => setIsReacted((prev) => !prev)}
                     />
 
-                    {/* aria-label, бо інакше скрінрідер почує 6 однакових «Детальніше» */}
                     <Link
                         to={`/examples/${example.slug}`}
                         className={styles.more}

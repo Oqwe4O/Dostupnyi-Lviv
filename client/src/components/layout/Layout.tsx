@@ -1,13 +1,19 @@
-import { Outlet } from 'react-router';
+import { useEffect } from 'react';
+import { Outlet, useLocation } from 'react-router';
 import { Header } from './Header';
 import { Footer } from './Footer';
 
 export function Layout() {
+    const { pathname } = useLocation();
+
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, [pathname]);
+
     return (
         <>
             <Header />
-            {/* id потрібен для посилання «Перейти до змісту» в хедері */}
-            <main id="main">
+            <main id="main" tabIndex={-1}>
                 <Outlet />
             </main>
             <Footer />

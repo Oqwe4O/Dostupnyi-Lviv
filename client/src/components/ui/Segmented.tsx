@@ -1,14 +1,17 @@
 import styles from '../../styles/ui/Segmented.module.scss';
+import type { Status } from '../../features/examples/mock';
 
 interface SegmentedProps {
-    status: 'all' | 'good' | 'bad';
-    setStatus: (status: 'all' | 'good' | 'bad') => void;
+    status: 'all' | Status;
+    setStatus: (status: 'all' | Status) => void;
 }
+
+const LABELS = { all: 'Усі', good: '✓ Вдалі', partial: '− Частково', bad: '✕ Невдалі' };
 
 function Segmented({ status, setStatus }: SegmentedProps) {
     return (
         <div role="group" aria-label="Статус" className={styles.segmented}>
-            {(['all', 'good', 'bad'] as const).map((s) => (
+            {(['all', 'good', 'partial', 'bad'] as const).map((s) => (
                 <button
                     key={s}
                     type="button"
@@ -16,7 +19,7 @@ function Segmented({ status, setStatus }: SegmentedProps) {
                     aria-pressed={status === s}
                     onClick={() => setStatus(s)}
                 >
-                    {s === 'all' ? 'Усі' : s === 'good' ? '✓ Вдалі' : '✕ Невдалі'}
+                    {LABELS[s]}
                 </button>
             ))}
         </div>

@@ -1,0 +1,84 @@
+.checks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  width: 100%;
+}
+
+.summary {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-secondary);
+
+  strong {
+    color: var(--color-text-primary);
+  }
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background-color: var(--color-surface-card);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: 48px;
+  padding: var(--space-8) var(--space-16);
+
+  & + & {
+    border-top: 1px solid var(--color-border-default);
+  }
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  flex: 1;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.critical {
+  padding: 2px 6px;
+  background-color: var(--color-surface-subtle);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-text-secondary);
+}
+
+.value {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.yes .value {
+  color: var(--color-status-good);
+}
+
+.no .value {
+  color: var(--color-status-bad);
+}
+
+.na {
+  .title,
+  .value {
+    font-weight: 400;
+    color: var(--color-text-muted);
+  }
+}
