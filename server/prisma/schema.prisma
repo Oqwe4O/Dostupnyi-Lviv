@@ -1,0 +1,81 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Status {
+  good
+  partial
+  bad
+}
+
+enum CheckValue {
+  yes
+  no
+  na
+}
+
+enum State {
+  pending
+  published
+  rejected
+  hidden
+}
+
+model Category {
+  id       Int       @id @default(autoincrement())
+  slug     String    @unique
+  name     String
+  examples Example[]
+
+  @@map("categories")
+}
+
+model Example {
+  id          Int     @id @default(autoincrement())
+  slug        String? @unique
+  title       String
+  description String
+  address     String
+  photoUrl    String
+  altText     String?
+  website     String?
+  instagram   String?
+  phone       String?
+
+  entrance   CheckValue
+  handrails  CheckValue
+  width      CheckValue
+  threshold  CheckValue
+  door       CheckValue
+  callButton CheckValue
+
+  status Status?
+  state  State   @default(pending)
+
+  categoryId Int
+  category   Category   @relation(fields: [categoryId], references: [id])
+  reactions  Reaction[]
+
+  createdAt   DateTime  @default(now())
+  publishedAt DateTime?
+
+  @@index([state, status])
+  @@map("examples")
+}
+
+model Reaction {
+  id        Int      @id @default(autoincrement())
+  exampleId Int
+  example   Example  @relation(fields: [exampleId], references: [id], onDelete: Cascade)
+  deviceId  String
+  createdAt DateTime @default(now())
+
+  @@unique([exampleId, deviceId])
+  @@map("reactions")
+}
