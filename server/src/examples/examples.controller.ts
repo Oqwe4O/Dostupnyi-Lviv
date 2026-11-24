@@ -1,23 +1,64 @@
-import { Controller, Get, Post, Body, Param } from '@nestjs/common';
+import {
+    Controller,
+    Get,
+    Post,
+    Body,
+    Param,
+    ParseIntPipe,
+    Query,
+    UseInterceptors,
+    UploadedFile,
+    ParseFilePipe,
+    FileTypeValidator,
+} from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { Throttle } from '@nestjs/throttler';
 import { ExamplesService } from './examples.service';
+import { StorageService } from '../storage/storage.service';
 import { CreateExampleDto } from './dto/create-example.dto';
+import { ReactionDto } from './dto/reaction.dto';
+import { QueryExamplesDto } from './dto/query-examples.dto';
 
 @Controller('examples')
 export class ExamplesController {
-    constructor(private readonly examplesService: ExamplesService) {}
+    constructor(
+        private readonly examplesService: ExamplesService,
+        private readonly storageService: StorageService,
+    ) {}
 
     @Post()
     create(@Body() dto: CreateExampleDto) {
         return this.examplesService.create(dto);
     }
 
+    @Throttle({ default: { limit: 10, ttl: 60 * 60 * 1000 } })
+    @Post('photo')
+    @UseInterceptors(FileInterceptor('photo', { limits: { fileSize: 4 * 1024 * 1024 } }))
+    async uploadPhoto(
+        @UploadedFile(
+            new ParseFilePipe({
+                validators: [new FileTypeValidator({ fileType: /^image\/(jpeg|png|webp)$/ })],
+            }),
+        )
+        file: Express.Multer.File,
+    ) {
+        const photoUrl = await this.storageService.uploadPhoto(file);
+
+        return { photoUrl };
+    }
+
     @Get()
-    findAll() {
-        return this.examplesService.findAll();
+    findAll(@Query() query: QueryExamplesDto) {
+        return this.examplesService.findAll(query);
     }
 
     @Get(':slug')
     findOne(@Param('slug') slug: string) {
         return this.examplesService.findOne(slug);
+    }
+
+    @Post(':id/reaction')
+    async addReaction(@Param('id', ParseIntPipe) id: number, @Body() data: ReactionDto) {
+        return await this.examplesService.addReaction(id, data);
     }
 }

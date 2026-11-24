@@ -1,14 +1,25 @@
 import { Module } from '@nestjs/common';
+import { APP_GUARD } from '@nestjs/core';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { AppController } from './app.controller';
-import { AppService } from './app.service';
 import { ExamplesModule } from './examples/examples.module';
 import { AdminModule } from './admin/admin.module';
 import { CategoriesModule } from './categories/categories.module';
 import { PrismaModule } from './prisma/prisma.module';
+import { AuthModule } from './auth/auth.module';
+import { StorageModule } from './storage/storage.module';
 
 @Module({
-    imports: [ExamplesModule, AdminModule, CategoriesModule, PrismaModule],
+    imports: [
+        ThrottlerModule.forRoot([{ ttl: 60_000, limit: 100 }]),
+        ExamplesModule,
+        AdminModule,
+        CategoriesModule,
+        PrismaModule,
+        StorageModule,
+        AuthModule,
+    ],
     controllers: [AppController],
-    providers: [AppService],
+    providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
 export class AppModule {}
