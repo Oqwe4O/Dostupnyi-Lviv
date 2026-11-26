@@ -38,9 +38,18 @@ export class AdminService {
             }
         }
 
-        return await this.prisma.example.update({
+        const updated = await this.prisma.example.update({
             where: { id },
             data: dto,
+        });
+
+        if (updated.state !== 'published') {
+            return updated;
+        }
+
+        return await this.prisma.example.update({
+            where: { id },
+            data: { status: getStatus(updated) },
         });
     }
 
