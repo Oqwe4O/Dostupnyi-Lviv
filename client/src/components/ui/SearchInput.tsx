@@ -14,6 +14,7 @@ function SearchInput({ value, setValue }: SearchInputProps) {
                 type="search"
                 className={styles.input}
                 placeholder="Пошук за назвою або адресою"
+                maxLength={100}
                 aria-label="Пошук за назвою або адресою"
                 value={value}
                 onChange={(e) => setValue(e.target.value)}

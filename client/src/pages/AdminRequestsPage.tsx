@@ -3,21 +3,22 @@ import { useQuery } from '@tanstack/react-query';
 import styles from '../styles/pages/AdminRequestsPage.module.scss';
 import segmentedStyles from '../styles/ui/Segmented.module.scss';
 import { RequestCard } from '../components/ui/RequestCard.tsx';
+import { EmptyState } from '../components/ui/EmptyState.tsx';
 import { AdminService } from '../api/adminService.ts';
 import type { State } from '../types/submission.ts';
 
-const TABS: { state: State; label: string; empty: string }[] = [
-    { state: 'pending', label: 'Нові', empty: 'Нових заявок немає. Можна видихнути.' },
-    { state: 'published', label: 'Опубліковані', empty: 'Ще нічого не опубліковано.' },
-    { state: 'rejected', label: 'Відхилені', empty: 'Відхилених заявок немає.' },
+const TABS: { state: State; label: string; empty: string; emptyText: string }[] = [
+    { state: 'pending', label: 'Нові', empty: 'Нових заявок немає', emptyText: 'Можна видихнути. Нові заявки з’являться тут.' },
+    { state: 'published', label: 'Опубліковані', empty: 'Ще нічого не опубліковано', emptyText: 'Опубліковані приклади з’являться тут.' },
+    { state: 'rejected', label: 'Відхилені', empty: 'Відхилених заявок немає', emptyText: 'Сюди потрапляють заявки, які не підійшли.' },
 ];
 
 export function AdminRequestsPage() {
     const [searchParams, setSearchParams] = useSearchParams();
-    const state = (searchParams.get('state') as State) || 'pending';
-    const tab = TABS.find((t) => t.state === state) ?? TABS[0];
+    const tab = TABS.find((t) => t.state === searchParams.get('state')) ?? TABS[0];
+    const state = tab.state;
 
-    const { data: examples = [], isLoading, isError } = useQuery({
+    const { data: examples = [], isLoading, isError, refetch } = useQuery({
         queryKey: ['admin', 'examples', state],
         queryFn: () => new AdminService().getExamples(state),
     });
@@ -49,8 +50,18 @@ export function AdminRequestsPage() {
             </div>
 
             {isLoading && <p className={styles.text}>Завантаження…</p>}
-            {isError && <p className={styles.text}>Не вдалося завантажити заявки. Оновіть сторінку.</p>}
-            {!isLoading && !isError && examples.length === 0 && <p className={styles.empty}>{tab.empty}</p>}
+            {isError && (
+                <EmptyState
+                    variant={navigator.onLine ? 'error' : 'offline'}
+                    title={navigator.onLine ? 'Не вдалося завантажити заявки' : 'Немає інтернету'}
+                    text="Перевірте з’єднання і спробуйте ще раз."
+                    actionText="Спробувати ще"
+                    onAction={() => refetch()}
+                />
+            )}
+            {!isLoading && !isError && examples.length === 0 && (
+                <EmptyState variant="noResults" title={tab.empty} text={tab.emptyText} />
+            )}
 
             <ul className={styles.list}>
                 {examples.map((example) => (

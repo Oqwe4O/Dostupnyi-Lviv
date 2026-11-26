@@ -11,8 +11,10 @@
   color: var(--color-brand-primary);
   text-decoration: none;
 
-  &:hover {
-    background-color: var(--color-brand-wash);
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--color-brand-wash);
+    }
   }
 }
 

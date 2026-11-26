@@ -17,6 +17,11 @@
   @include mobile {
     padding: var(--space-12) var(--space-8) var(--space-12) var(--space-20);
   }
+
+  @media (max-width: 360px) {
+    column-gap: var(--space-8);
+    padding-left: var(--space-16);
+  }
 }
 
 .skipLink {
@@ -67,6 +72,10 @@
   font-size: 18px;
   line-height: 24px;
   font-weight: 600;
+
+  @media (max-width: 360px) {
+    font-size: 16px;
+  }
 }
 
 .list {
@@ -90,9 +99,11 @@
   text-decoration: none;
   transition: all 0.15s ease;
 
-  &:hover {
-    background-color: var(--color-brand-wash);
-    color: var(--color-brand-primary);
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--color-brand-wash);
+      color: var(--color-brand-primary);
+    }
   }
 
   &[aria-current='page'] {
@@ -103,6 +114,10 @@
 
   @include mobile {
     color: var(--color-brand-primary);
+  }
+
+  @media (max-width: 360px) {
+    padding: 0 var(--space-8);
   }
 }
 

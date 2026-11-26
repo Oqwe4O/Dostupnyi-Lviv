@@ -14,9 +14,21 @@ const EXAMPLE_INCLUDE = {
 
 type ExampleWithRelations = Prisma.ExampleGetPayload<{ include: typeof EXAMPLE_INCLUDE }>;
 
+const APOSTROPHES = /['’ʼ`]/g;
+const HAS_APOSTROPHE = /['’ʼ`]/;
+
+function searchVariants(q: string) {
+    const escaped = q.trim().replace(/[\\%_]/g, '\\$&');
+
+    if (!HAS_APOSTROPHE.test(escaped)) return [escaped];
+
+    return ["'", '’', 'ʼ'].map((apostrophe) => escaped.replace(APOSTROPHES, apostrophe));
+}
+
 function toPublicExample(example: ExampleWithRelations) {
     const { _count, ...rest } = example;
-    const query = encodeURIComponent(`${example.address}, Львів`);
+    const fullAddress = /львів/i.test(example.address) ? example.address : `${example.address}, Львів`;
+    const query = encodeURIComponent(fullAddress);
 
     return {
         ...rest,
@@ -62,12 +74,12 @@ export class ExamplesService {
             where.category = { slug: query.category };
         }
 
-        if (query.q) {
-            where.OR = [
-                { title: { contains: query.q, mode: 'insensitive' } },
-                { address: { contains: query.q, mode: 'insensitive' } },
-                { description: { contains: query.q, mode: 'insensitive' } },
-            ];
+        if (query.q?.trim()) {
+            where.OR = searchVariants(query.q).flatMap((q) => [
+                { title: { contains: q, mode: 'insensitive' as const } },
+                { address: { contains: q, mode: 'insensitive' as const } },
+                { description: { contains: q, mode: 'insensitive' as const } },
+            ]);
         }
 
         const [examples, total, stats] = await Promise.all([
@@ -143,6 +155,24 @@ export class ExamplesService {
 
             throw error;
         }
+
+        const reactions = await this.prisma.reaction.count({ where: { exampleId: id } });
+
+        return { reactions };
+    }
+
+    async removeReaction(id: number, dto: ReactionDto) {
+        const example = await this.prisma.example.findFirst({
+            where: { id, state: 'published' },
+        });
+
+        if (!example) {
+            throw new NotFoundException('Такого прикладу не існує');
+        }
+
+        await this.prisma.reaction.deleteMany({
+            where: { exampleId: id, deviceId: dto.deviceId },
+        });
 
         const reactions = await this.prisma.reaction.count({ where: { exampleId: id } });
 

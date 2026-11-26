@@ -1,8 +1,7 @@
-import { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import styles from '../../styles/ui/ExampleCard.module.scss';
 import { StatusBadge } from './StatusBadge';
-import { ReactionButton } from './ReactionButton';
+import { ExampleReaction } from './ExampleReaction';
 import type { Example } from '../../types/types.ts';
 import imageIcon from '../../assets/icons/image-muted.svg';
 import pinIcon from '../../assets/icons/pin-muted.svg';
@@ -13,8 +12,7 @@ interface ExampleCardProps {
 }
 
 export function ExampleCard({ example }: ExampleCardProps) {
-    const [isReacted, setIsReacted] = useState(false);
-    const count = example.reactions + (isReacted ? 1 : 0);
+    const { search } = useLocation();
 
     return (
         <article className={styles.card}>
@@ -44,14 +42,11 @@ export function ExampleCard({ example }: ExampleCardProps) {
                 </p>
 
                 <div className={styles.footer}>
-                    <ReactionButton
-                        count={count}
-                        isActive={isReacted}
-                        onClick={() => setIsReacted((prev) => !prev)}
-                    />
+                    <ExampleReaction exampleId={example.id} count={example.reactions} />
 
                     <Link
                         to={`/examples/${example.slug}`}
+                        state={{ from: search }}
                         className={styles.more}
                         aria-label={`Детальніше: ${example.title}`}
                     >

@@ -160,19 +160,6 @@
   text-underline-offset: 3px;
 }
 
-.reaction {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-12);
-}
-
-.hint {
-  font-size: 13px;
-  line-height: 18px;
-  color: var(--color-text-muted);
-}
-
 .divider {
   width: 100%;
   margin: var(--space-8) 0;
@@ -239,8 +226,3 @@
   }
 }
 
-.loading {
-  padding: var(--space-48) var(--space-20);
-  text-align: center;
-  color: var(--color-text-secondary);
-}

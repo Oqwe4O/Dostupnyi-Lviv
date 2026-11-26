@@ -1,4 +1,4 @@
-import { IsEnum, IsInt, IsNotEmpty, IsOptional, IsString, IsUrl, MaxLength } from 'class-validator';
+import { IsEnum, IsInt, IsNotEmpty, IsOptional, IsString, IsUrl, Matches, MaxLength } from 'class-validator';
 import { CheckValue } from '../../generated/prisma/enums';
 
 export class CreateExampleDto {
@@ -24,18 +24,19 @@ export class CreateExampleDto {
     photoUrl!: string;
 
     @IsOptional()
-    @IsUrl()
-    website?: string;
+    @IsUrl({ require_protocol: true, protocols: ['http', 'https'] })
+    @MaxLength(200)
+    website?: string | null;
 
     @IsOptional()
-    @IsString()
-    @MaxLength(50)
-    instagram?: string;
+    @Matches(/^(?!\.)(?!.*\.\.)(?!.*\.$)[a-zA-Z0-9._]{1,30}$/, {
+        message: 'Instagram: лише латинські літери, цифри, крапка й _',
+    })
+    instagram?: string | null;
 
     @IsOptional()
-    @IsString()
-    @MaxLength(30)
-    phone?: string;
+    @Matches(/^\+380\d{9}$/, { message: 'Телефон має бути у форматі +380XXXXXXXXX' })
+    phone?: string | null;
 
     @IsEnum(CheckValue)
     entrance!: CheckValue;

@@ -1,0 +1,12 @@
+.reaction {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.hint {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-text-muted);
+}

@@ -12,9 +12,9 @@ export type NewExample = Record<CheckKey, CheckValue> & {
     address: string;
     categoryId: number;
     photoUrl: string;
-    website?: string;
-    instagram?: string;
-    phone?: string;
+    website?: string | null;
+    instagram?: string | null;
+    phone?: string | null;
 };
 
 export type AdminExample = Record<CheckKey, CheckValue> & {
@@ -37,5 +37,5 @@ export type AdminExample = Record<CheckKey, CheckValue> & {
 };
 
 export type ExampleUpdate = Partial<Omit<NewExample, 'photoUrl'>> & {
-    altText?: string;
+    altText?: string | null;
 };

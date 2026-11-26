@@ -31,8 +31,10 @@
   cursor: pointer;
   transition: background-color 0.15s ease;
 
-  &:hover {
-    background-color: var(--color-brand-wash);
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--color-brand-wash);
+    }
   }
 }
 

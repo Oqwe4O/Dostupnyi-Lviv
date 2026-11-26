@@ -33,8 +33,10 @@
   background-color: var(--color-brand-primary);
   color: var(--color-text-on-brand);
 
-  &:hover:not(:disabled) {
-    background-color: var(--color-brand-primary-hover);
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background-color: var(--color-brand-primary-hover);
+    }
   }
 
   &:active:not(:disabled) {
@@ -52,8 +54,10 @@
   border-color: var(--color-brand-primary);
   color: var(--color-brand-primary);
 
-  &:hover:not(:disabled) {
-    background-color: var(--color-brand-wash);
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background-color: var(--color-brand-wash);
+    }
   }
 
   &:active:not(:disabled) {
@@ -70,8 +74,10 @@
   background-color: transparent;
   color: var(--color-brand-primary);
 
-  &:hover:not(:disabled) {
-    background-color: var(--color-brand-wash);
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background-color: var(--color-brand-wash);
+    }
   }
 
   &:active:not(:disabled) {

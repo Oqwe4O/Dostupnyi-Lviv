@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useLocation, useParams } from 'react-router';
 import styles from '../styles/pages/ExamplePage.module.scss';
 import buttonStyles from '../styles/ui/Button.module.scss';
 import { BackLink } from '../components/ui/BackLink.tsx';
 import { StatusBadge } from '../components/ui/StatusBadge.tsx';
-import { ReactionButton } from '../components/ui/ReactionButton.tsx';
+import { ExampleReaction } from '../components/ui/ExampleReaction.tsx';
 import { Notice } from '../components/ui/Notice.tsx';
 import { ChecksList } from '../components/ui/ChecksList.tsx';
+import { EmptyState } from '../components/ui/EmptyState.tsx';
+import { ExampleSkeleton } from '../components/sections/ExampleSkeleton.tsx';
 import { NotFoundPage } from './NotFoundPage.tsx';
 import imageIcon from '../assets/icons/image-muted.svg';
 import eyeIcon from '../assets/icons/eye.svg';
@@ -17,20 +19,23 @@ import instagramIcon from '../assets/icons/instagram.svg';
 import phoneIcon from '../assets/icons/phone.svg';
 import { FetchService } from '../api/fetchService.ts';
 import { useQuery } from '@tanstack/react-query';
+import { isAxiosError } from 'axios';
 import { CHECKS } from '../features/examples/data.ts';
+import { displayPhone, withCity } from '../features/examples/contacts.ts';
 import type { CheckKey } from '../types/submission.ts';
 
 export function ExamplePage() {
     const { slug = '' } = useParams<string>();
+    const location = useLocation();
+    const backSearch = (location.state as { from?: string } | null)?.from ?? '';
 
-    const { data: example, isLoading } = useQuery({
+    const { data: example, isLoading, error, refetch } = useQuery({
         queryKey: ['example', slug],
         queryFn: () => new FetchService().getExample(slug),
         enabled: !!slug,
-        retry: false,
+        retry: (count, err) => !(isAxiosError(err) && err.response?.status === 404) && count < 2,
     });
 
-    const [isReacted, setIsReacted] = useState(false);
     const [showToast, setShowToast] = useState(false);
 
     useEffect(() => {
@@ -40,17 +45,39 @@ export function ExamplePage() {
     }, [showToast]);
 
     if (isLoading) {
-        return <p className={styles.loading}>Завантаження…</p>;
+        return <ExampleSkeleton />;
+    }
+
+    const isNotFound = isAxiosError(error) && error.response?.status === 404;
+
+    if (error && !isNotFound) {
+        return (
+            <div className={styles.page}>
+                <BackLink to={`/${backSearch}`} text="Усі приклади" />
+                {navigator.onLine ? (
+                    <EmptyState
+                        variant="error"
+                        title="Не вдалося завантажити приклад"
+                        text="Можливо, проблема зі з’єднанням. Дані нікуди не зникли."
+                        actionText="Спробувати ще"
+                        onAction={() => refetch()}
+                    />
+                ) : (
+                    <EmptyState
+                        variant="offline"
+                        title="Немає інтернету"
+                        text="Підключіться до мережі, і ми одразу покажемо приклад."
+                        actionText="Оновити сторінку"
+                        onAction={() => refetch()}
+                    />
+                )}
+            </div>
+        );
     }
 
     if (!example) {
         return <NotFoundPage />;
     }
-
-    const handleReaction = () => {
-        setIsReacted((prev) => !prev);
-        setShowToast(!isReacted);
-    };
 
     const { website, instagram, phone } = example;
     const hasContacts = website || instagram || phone;
@@ -60,7 +87,7 @@ export function ExamplePage() {
         <div className={styles.page}>
             <title>{`${example.title} — Доступний Львів`}</title>
 
-            <BackLink to="/" text="Усі приклади" />
+            <BackLink to={`/${backSearch}`} text="Усі приклади" />
 
             <div className={styles.layout}>
                 <div className={styles.media}>
@@ -96,23 +123,19 @@ export function ExamplePage() {
                 </div>
 
                 <div className={`${styles.info} ${styles.details}`}>
-                    <div className={styles.reaction}>
-                        <ReactionButton
-                            count={example.reactions + (isReacted ? 1 : 0)}
-                            isActive={isReacted}
-                            onClick={handleReaction}
-                        />
-                        <span className={styles.hint}>
-                            {isReacted ? 'Ви позначили як корисне' : 'Позначте, якщо приклад корисний'}
-                        </span>
-                    </div>
+                    <ExampleReaction
+                        exampleId={example.id}
+                        count={example.reactions}
+                        withHint
+                        onReacted={() => setShowToast(true)}
+                    />
 
                     <hr className={styles.divider} />
 
                     <h2>Адреса</h2>
                     <p className={styles.row}>
                         <img src={pinIcon} alt="" className={styles.rowIcon} />
-                        {example.address}, Львів
+                        {withCity(example.address)}
                     </p>
                     <a
                         href={example.mapsUrl}
@@ -148,7 +171,7 @@ export function ExamplePage() {
                                 {phone && (
                                     <li className={styles.row}>
                                         <img src={phoneIcon} alt="" className={styles.rowIcon} />
-                                        <a href={`tel:${phone}`}>{phone}</a>
+                                        <a href={`tel:${phone}`}>{displayPhone(phone)}</a>
                                     </li>
                                 )}
                             </ul>

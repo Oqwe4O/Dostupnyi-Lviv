@@ -6,5 +6,5 @@ export class UpdateExampleDto extends PartialType(CreateExampleDto) {
     @IsOptional()
     @IsString()
     @MaxLength(300)
-    altText?: string;
+    altText?: string | null;
 }

@@ -11,6 +11,7 @@ export function CriteriaPage() {
 
     return (
         <div className={styles.page}>
+            <title>Як ми оцінюємо — Доступний Львів</title>
             <div className={styles.intro}>
                 <p className={styles.overline}>Як оцінюємо</p>
                 <h1>Як визначається, вдалий приклад чи ні</h1>

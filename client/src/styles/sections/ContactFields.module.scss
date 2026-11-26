@@ -1,0 +1,11 @@
+@use '../global/mixins' as *;
+
+.contacts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-16);
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}

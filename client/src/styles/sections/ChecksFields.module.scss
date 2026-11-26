@@ -1,0 +1,12 @@
+@use '../global/mixins' as *;
+
+.questions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+  }
+}

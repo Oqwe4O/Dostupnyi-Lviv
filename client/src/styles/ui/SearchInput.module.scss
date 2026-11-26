@@ -34,8 +34,10 @@
     color: var(--color-text-muted);
   }
 
-  &:hover {
-    border-color: var(--color-text-secondary);
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--color-text-secondary);
+    }
   }
 
   &:focus-visible {

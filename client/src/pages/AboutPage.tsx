@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router';
 import styles from '../styles/pages/AboutPage.module.scss';
 import { Button } from '../components/ui/Button.tsx';
 import { useStats } from '../hooks/useStats.ts';
+import { statLabel } from '../features/examples/plural.ts';
 import plusIcon from '../assets/icons/plus-white.svg';
 
 export function AboutPage() {
@@ -10,6 +11,7 @@ export function AboutPage() {
 
     return (
         <div className={styles.page}>
+            <title>Про проєкт — Доступний Львів</title>
             <article className={styles.article}>
                 <p className={styles.overline}>Про проєкт</p>
                 <h1>Бачити барʼєри, щоб їх прибирати</h1>
@@ -28,8 +30,9 @@ export function AboutPage() {
 
                 <h2>Як це працює</h2>
                 <p>
-                    Будь-хто надсилає приклад через Google Форму. Ми перевіряємо заявку, пишемо опис
-                    фото і публікуємо. Інші можуть позначити приклад як корисний.
+                    Будь-хто може запропонувати приклад через форму на сайті: фото, адреса і кілька
+                    відповідей «так / ні» про вхід. Ми перевіряємо заявку, пишемо опис фото і публікуємо.
+                    Інші можуть позначити приклад як корисний.
                 </p>
 
                 <h2>Як ми пишемо</h2>
@@ -47,10 +50,10 @@ export function AboutPage() {
                 <Button variant="primary" text="Запропонувати приклад" icon={plusIcon} onClick={() => navigate('/add')} />
 
                 <ul className={styles.stats}>
-                    <li><span className={styles.statValue}>{stats.total}</span> прикладів у каталозі</li>
-                    <li><span className={styles.statValue}>{stats.good}</span> вдалих рішень</li>
-                    <li><span className={styles.statValue}>{stats.partial}</span> частково вдалих</li>
-                    <li><span className={styles.statValue}>{stats.bad}</span> невдалих рішень</li>
+                    <li><span className={styles.statValue}>{stats.total}</span> {statLabel('total', stats.total)}</li>
+                    <li><span className={styles.statValue}>{stats.good}</span> {statLabel('good', stats.good)}</li>
+                    <li><span className={styles.statValue}>{stats.partial}</span> {statLabel('partial', stats.partial)}</li>
+                    <li><span className={styles.statValue}>{stats.bad}</span> {statLabel('bad', stats.bad)}</li>
                 </ul>
             </aside>
         </div>

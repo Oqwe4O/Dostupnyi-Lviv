@@ -1,14 +1,15 @@
 import { useEffect } from 'react';
-import { Outlet, useLocation } from 'react-router';
+import { Outlet, useLocation, useNavigationType } from 'react-router';
 import { Header } from './Header';
 import { Footer } from './Footer';
 
 export function Layout() {
     const { pathname } = useLocation();
+    const navigationType = useNavigationType();
 
     useEffect(() => {
-        window.scrollTo(0, 0);
-    }, [pathname]);
+        if (navigationType !== 'POP') window.scrollTo(0, 0);
+    }, [pathname, navigationType]);
 
     return (
         <>

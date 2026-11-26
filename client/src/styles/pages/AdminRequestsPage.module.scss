@@ -47,15 +47,6 @@
   flex-shrink: 0;
 }
 
-.empty {
-  padding: var(--space-48) var(--space-24);
-  background-color: var(--color-surface-card);
-  border: 1px dashed var(--color-border-strong);
-  border-radius: var(--radius-md);
-  text-align: center;
-  color: var(--color-text-secondary);
-}
-
 .list {
   display: flex;
   flex-direction: column;

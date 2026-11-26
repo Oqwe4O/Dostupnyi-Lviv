@@ -17,4 +17,14 @@ export class FetchService {
         const response = await api.get<Category[]>('/categories');
         return response.data;
     }
+
+    async addReaction(id: number, deviceId: string) {
+        const response = await api.post<{ reactions: number }>(`/examples/${id}/reaction`, { deviceId });
+        return response.data;
+    }
+
+    async removeReaction(id: number, deviceId: string) {
+        const response = await api.delete<{ reactions: number }>(`/examples/${id}/reaction`, { params: { deviceId } });
+        return response.data;
+    }
 }

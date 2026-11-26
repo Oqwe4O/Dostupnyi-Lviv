@@ -1,5 +1,6 @@
 import {
     Controller,
+    Delete,
     Get,
     Post,
     Body,
@@ -60,5 +61,10 @@ export class ExamplesController {
     @Post(':id/reaction')
     async addReaction(@Param('id', ParseIntPipe) id: number, @Body() data: ReactionDto) {
         return await this.examplesService.addReaction(id, data);
+    }
+
+    @Delete(':id/reaction')
+    async removeReaction(@Param('id', ParseIntPipe) id: number, @Query() data: ReactionDto) {
+        return await this.examplesService.removeReaction(id, data);
     }
 }

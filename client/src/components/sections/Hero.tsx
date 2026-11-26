@@ -8,6 +8,7 @@ import checkIcon from '../../assets/icons/check-good.svg';
 import partialIcon from '../../assets/icons/minus-partial.svg';
 import crossIcon from '../../assets/icons/x-bad.svg';
 import { useStats } from '../../hooks/useStats.ts';
+import { statLabel } from '../../features/examples/plural.ts';
 
 function Hero() {
 
@@ -31,10 +32,10 @@ function Hero() {
                 </div>
 
                 <div className={styles.stats}>
-                    <StatCard icon={imageIcon} value={stats.total} label="прикладів у каталозі" variant="neutral" />
-                    <StatCard icon={checkIcon} value={stats.good} label="вдалих рішень" variant="good" />
-                    <StatCard icon={partialIcon} value={stats.partial} label="частково вдалих" variant="partial" />
-                    <StatCard icon={crossIcon} value={stats.bad} label="невдалих рішень" variant="bad" />
+                    <StatCard icon={imageIcon} value={stats.total} label={statLabel('total', stats.total)} variant="neutral" />
+                    <StatCard icon={checkIcon} value={stats.good} label={statLabel('good', stats.good)} variant="good" />
+                    <StatCard icon={partialIcon} value={stats.partial} label={statLabel('partial', stats.partial)} variant="partial" />
+                    <StatCard icon={crossIcon} value={stats.bad} label={statLabel('bad', stats.bad)} variant="bad" />
                 </div>
             </section>
         </>

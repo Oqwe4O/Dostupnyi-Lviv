@@ -31,12 +31,21 @@ export function PhotoUpload({ photoUrl, setPhotoUrl, error }: PhotoUploadProps) 
         setIsUploading(true);
         setUploadError('');
 
+        let photo: Blob;
+
         try {
-            const photo = await compressPhoto(file);
+            photo = await compressPhoto(file);
+        } catch {
+            setUploadError('Не вдалося відкрити це фото. Оберіть знімок у форматі JPG, PNG або WebP.');
+            setIsUploading(false);
+            return;
+        }
+
+        try {
             const url = await new SuggestService().uploadPhoto(photo);
             setPhotoUrl(url);
         } catch (err) {
-            setUploadError(getErrorMessage(err, 'Перевірте інтернет або оберіть інше фото'));
+            setUploadError(getErrorMessage(err, 'Перевірте інтернет і спробуйте ще раз.'));
         } finally {
             setIsUploading(false);
         }
@@ -62,7 +71,7 @@ export function PhotoUpload({ photoUrl, setPhotoUrl, error }: PhotoUploadProps) 
                 </div>
             )}
 
-            {!isUploading && uploadError && (
+            {!isUploading && uploadError && !photoUrl && (
                 <div className={`${styles.drop} ${styles.failed}`} role="alert">
                     <img src={alertIcon} alt="" className={styles.bigIcon} />
                     <p className={styles.title}>Не вдалося завантажити фото</p>
@@ -74,9 +83,15 @@ export function PhotoUpload({ photoUrl, setPhotoUrl, error }: PhotoUploadProps) 
                 </div>
             )}
 
-            {!isUploading && !uploadError && photoUrl && (
+            {!isUploading && photoUrl && (
                 <div className={styles.done}>
                     <img src={photoUrl} alt="Додане фото" className={styles.preview} />
+                    {uploadError && (
+                        <p className={styles.error} role="alert">
+                            <img src={alertIcon} alt="" className={styles.smallIcon} />
+                            Не вдалося замінити фото, лишили попереднє. {uploadError}
+                        </p>
+                    )}
                     <div className={styles.meta}>
                         <img src={checkIcon} alt="" className={styles.smallIcon} />
                         <span className={styles.caption}>Фото додано</span>
