@@ -1,0 +1,111 @@
+@use '../global/mixins' as *;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-16);
+  background-color: var(--color-surface-card);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+}
+
+.invalid {
+  border-color: var(--color-status-bad);
+  box-shadow: 0 0 0 1px var(--color-status-bad);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  float: left;
+  width: 100%;
+  padding: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.critical {
+  padding: 2px 6px;
+  background-color: var(--color-surface-subtle);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
+.question {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-secondary);
+}
+
+.norm {
+  flex: 1;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-text-muted);
+}
+
+.answers {
+  display: grid;
+  grid-template-columns: 72px 72px 1fr;
+  gap: var(--space-8);
+  padding-top: var(--space-4);
+}
+
+.answer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  min-height: 44px;
+  padding: 0 var(--space-8);
+  background-color: var(--color-surface-card);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover {
+    background-color: var(--color-brand-wash);
+  }
+
+  &:has(input:focus-visible) {
+    @include focus-ring;
+  }
+}
+
+.selected {
+  background-color: var(--color-brand-wash);
+  border: 1.5px solid var(--color-brand-primary);
+  color: var(--color-brand-primary);
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-status-bad);
+}
+
+.errorIcon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+}

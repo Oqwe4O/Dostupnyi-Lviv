@@ -1,5 +1,5 @@
 import styles from '../../styles/ui/Segmented.module.scss';
-import type { Status } from '../../features/examples/mock';
+import type { Status } from '../../types/types.ts';
 
 interface SegmentedProps {
     status: 'all' | Status;

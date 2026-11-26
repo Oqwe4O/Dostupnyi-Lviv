@@ -2,7 +2,7 @@ import styles from '../../styles/ui/StatusBadge.module.scss';
 import checkIcon from '../../assets/icons/check-white.svg';
 import minusIcon from '../../assets/icons/minus-white.svg';
 import crossIcon from '../../assets/icons/x-white.svg';
-import type { Status } from '../../features/examples/mock';
+import type { Status } from '../../types/types.ts';
 
 interface StatusBadgeProps {
     status: Status;

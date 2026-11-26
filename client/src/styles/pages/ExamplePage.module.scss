@@ -238,3 +238,9 @@
     box-shadow: 0 6px 16px rgba(34, 34, 34, 0.12);
   }
 }
+
+.loading {
+  padding: var(--space-48) var(--space-20);
+  text-align: center;
+  color: var(--color-text-secondary);
+}

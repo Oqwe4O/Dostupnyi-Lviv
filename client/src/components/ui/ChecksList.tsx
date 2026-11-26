@@ -3,7 +3,7 @@ import checkIcon from '../../assets/icons/check-good.svg';
 import crossIcon from '../../assets/icons/x-bad.svg';
 import minusIcon from '../../assets/icons/minus-muted.svg';
 import { CHECKS } from '../../features/examples/data';
-import type { CheckValue } from '../../features/examples/mock';
+import type { CheckValue } from '../../types/types.ts';
 
 interface ChecksListProps {
     checks: Record<string, CheckValue>;

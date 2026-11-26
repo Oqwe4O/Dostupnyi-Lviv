@@ -1,11 +1,12 @@
 import { useNavigate } from 'react-router';
 import styles from '../styles/pages/AboutPage.module.scss';
 import { Button } from '../components/ui/Button.tsx';
-import { mockStats } from '../features/examples/mock';
+import { useStats } from '../hooks/useStats.ts';
 import plusIcon from '../assets/icons/plus-white.svg';
 
 export function AboutPage() {
     const navigate = useNavigate();
+    const stats = useStats();
 
     return (
         <div className={styles.page}>
@@ -46,10 +47,10 @@ export function AboutPage() {
                 <Button variant="primary" text="Запропонувати приклад" icon={plusIcon} onClick={() => navigate('/add')} />
 
                 <ul className={styles.stats}>
-                    <li><span className={styles.statValue}>{mockStats.total}</span> прикладів у каталозі</li>
-                    <li><span className={styles.statValue}>{mockStats.good}</span> вдалих рішень</li>
-                    <li><span className={styles.statValue}>{mockStats.partial}</span> частково вдалих</li>
-                    <li><span className={styles.statValue}>{mockStats.bad}</span> невдалих рішень</li>
+                    <li><span className={styles.statValue}>{stats.total}</span> прикладів у каталозі</li>
+                    <li><span className={styles.statValue}>{stats.good}</span> вдалих рішень</li>
+                    <li><span className={styles.statValue}>{stats.partial}</span> частково вдалих</li>
+                    <li><span className={styles.statValue}>{stats.bad}</span> невдалих рішень</li>
                 </ul>
             </aside>
         </div>

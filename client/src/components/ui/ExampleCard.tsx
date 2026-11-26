@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import styles from '../../styles/ui/ExampleCard.module.scss';
 import { StatusBadge } from './StatusBadge';
 import { ReactionButton } from './ReactionButton';
-import type { Example } from '../../features/examples/mock';
+import type { Example } from '../../types/types.ts';
 import imageIcon from '../../assets/icons/image-muted.svg';
 import pinIcon from '../../assets/icons/pin-muted.svg';
 import arrowIcon from '../../assets/icons/arrow-right-brand.svg';
@@ -20,7 +20,7 @@ export function ExampleCard({ example }: ExampleCardProps) {
         <article className={styles.card}>
             <div className={styles.photo}>
                 {example.photoUrl ? (
-                    <img src={example.photoUrl} alt={example.altText} className={styles.photoImg} />
+                    <img src={example.photoUrl} alt={example.altText ?? ''} className={styles.photoImg} />
                 ) : (
                     <div className={styles.placeholder}>
                         <img src={imageIcon} alt="" className={styles.placeholderIcon} />
@@ -34,7 +34,7 @@ export function ExampleCard({ example }: ExampleCardProps) {
             </div>
 
             <div className={styles.body}>
-                <p className={styles.category}>{example.category}</p>
+                <p className={styles.category}>{example.category.name}</p>
                 <h2 className={styles.title}>{example.title}</h2>
                 <p className={styles.description}>{example.description}</p>
 

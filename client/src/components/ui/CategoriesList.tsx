@@ -1,7 +1,8 @@
 import styles from '../../styles/ui/CategoriesList.module.scss';
+import type { Category } from '../../types/types.ts';
 
 interface CategoriesProps {
-    categories: string[];
+    categories: Category[];
     category: string | null;
     setCategory: (category: string | null) => void;
 }
@@ -20,13 +21,13 @@ function CategoriesList({ categories, category, setCategory }: CategoriesProps) 
 
             {categories.map((c) => (
                 <button
-                    key={c}
+                    key={c.slug}
                     type="button"
-                    className={`${styles.chip} ${category === c ? styles.active : ''}`}
-                    aria-pressed={category === c}
-                    onClick={() => setCategory(c)}
+                    className={`${styles.chip} ${category === c.slug ? styles.active : ''}`}
+                    aria-pressed={category === c.slug}
+                    onClick={() => setCategory(c.slug)}
                 >
-                    {c}
+                    {c.name}
                 </button>
             ))}
         </div>

@@ -24,6 +24,15 @@
   }
 }
 
+.error {
+  background-color: var(--color-status-bad-tint);
+  border-color: var(--color-status-bad);
+
+  .title {
+    color: var(--color-status-bad);
+  }
+}
+
 .icon {
   flex-shrink: 0;
   width: 20px;

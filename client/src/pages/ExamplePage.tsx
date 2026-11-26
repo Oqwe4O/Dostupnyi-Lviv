@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import styles from '../styles/pages/ExamplePage.module.scss';
 import buttonStyles from '../styles/ui/Button.module.scss';
-import { mockExamples } from '../features/examples/mock';
 import { BackLink } from '../components/ui/BackLink.tsx';
 import { StatusBadge } from '../components/ui/StatusBadge.tsx';
 import { ReactionButton } from '../components/ui/ReactionButton.tsx';
@@ -16,10 +15,20 @@ import externalIcon from '../assets/icons/external-brand.svg';
 import globeIcon from '../assets/icons/globe.svg';
 import instagramIcon from '../assets/icons/instagram.svg';
 import phoneIcon from '../assets/icons/phone.svg';
+import { FetchService } from '../api/fetchService.ts';
+import { useQuery } from '@tanstack/react-query';
+import { CHECKS } from '../features/examples/data.ts';
+import type { CheckKey } from '../types/submission.ts';
 
 export function ExamplePage() {
-    const { slug } = useParams();
-    const example = mockExamples.find((ex) => ex.slug === slug);
+    const { slug = '' } = useParams<string>();
+
+    const { data: example, isLoading } = useQuery({
+        queryKey: ['example', slug],
+        queryFn: () => new FetchService().getExample(slug),
+        enabled: !!slug,
+        retry: false,
+    });
 
     const [isReacted, setIsReacted] = useState(false);
     const [showToast, setShowToast] = useState(false);
@@ -30,6 +39,10 @@ export function ExamplePage() {
         return () => clearTimeout(timer);
     }, [showToast]);
 
+    if (isLoading) {
+        return <p className={styles.loading}>Завантаження…</p>;
+    }
+
     if (!example) {
         return <NotFoundPage />;
     }
@@ -39,8 +52,9 @@ export function ExamplePage() {
         setShowToast(!isReacted);
     };
 
-    const { website, instagram, phone } = example.contacts;
+    const { website, instagram, phone } = example;
     const hasContacts = website || instagram || phone;
+    const checks = Object.fromEntries(CHECKS.map((check) => [check.key, example[check.key as CheckKey]]));
 
     return (
         <div className={styles.page}>
@@ -51,7 +65,7 @@ export function ExamplePage() {
             <div className={styles.layout}>
                 <div className={styles.media}>
                     {example.photoUrl ? (
-                        <img src={example.photoUrl} alt={example.altText} className={styles.photo} />
+                        <img src={example.photoUrl} alt={example.altText ?? ''} className={styles.photo} />
                     ) : (
                         <div className={styles.placeholder}>
                             <img src={imageIcon} alt="" className={styles.placeholderIcon} />
@@ -70,14 +84,14 @@ export function ExamplePage() {
 
                 <div className={`${styles.info} ${styles.summary}`}>
                     <StatusBadge status={example.status} />
-                    <p className={styles.category}>{example.category}</p>
+                    <p className={styles.category}>{example.category.name}</p>
                     <h1>{example.title}</h1>
                     <p className={styles.description}>{example.description}</p>
                 </div>
 
                 <div className={`${styles.info} ${styles.checks}`}>
                     <h2>Що перевірили</h2>
-                    <ChecksList checks={example.checks} />
+                    <ChecksList checks={checks} />
                     <Link to="/criteria" className={styles.criteriaLink}>Як ми оцінюємо приклади</Link>
                 </div>
 
