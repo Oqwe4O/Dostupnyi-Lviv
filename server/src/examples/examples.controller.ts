@@ -27,6 +27,7 @@ export class ExamplesController {
         private readonly storageService: StorageService,
     ) {}
 
+    @Throttle({ default: { limit: 5, ttl: 60 * 60 * 1000 } })
     @Post()
     create(@Body() dto: CreateExampleDto) {
         return this.examplesService.create(dto);
