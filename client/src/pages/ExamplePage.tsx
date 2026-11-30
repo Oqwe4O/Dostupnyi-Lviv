@@ -37,6 +37,8 @@ export function ExamplePage() {
     });
 
     const [showToast, setShowToast] = useState(false);
+    const [selected, setSelected] = useState({ slug, index: 0 });
+    const photoIndex = selected.slug === slug ? selected.index : 0;
 
     useEffect(() => {
         if (!showToast) return;
@@ -81,6 +83,8 @@ export function ExamplePage() {
 
     const { website, instagram, phone } = example;
     const hasContacts = website || instagram || phone;
+    const gallery = [{ url: example.photoUrl, altText: example.altText }, ...(example.photos ?? [])];
+    const photo = gallery[photoIndex] ?? gallery[0];
     const checks = Object.fromEntries(CHECKS.map((check) => [check.key, example[check.key as CheckKey]]));
 
     return (
@@ -91,8 +95,8 @@ export function ExamplePage() {
 
             <div className={styles.layout}>
                 <div className={styles.media}>
-                    {example.photoUrl ? (
-                        <img src={example.photoUrl} alt={example.altText ?? ''} className={styles.photo} />
+                    {photo.url ? (
+                        <img src={photo.url} alt={photo.altText ?? ''} className={styles.photo} />
                     ) : (
                         <div className={styles.placeholder}>
                             <img src={imageIcon} alt="" className={styles.placeholderIcon} />
@@ -100,11 +104,29 @@ export function ExamplePage() {
                         </div>
                     )}
 
+                    {gallery.length > 1 && (
+                        <ul className={styles.thumbs} aria-label="Фото місця">
+                            {gallery.map((item, index) => (
+                                <li key={item.url}>
+                                    <button
+                                        type="button"
+                                        className={`${styles.thumb} ${index === photoIndex ? styles.thumbActive : ''}`}
+                                        aria-label={`Фото ${index + 1} з ${gallery.length}`}
+                                        aria-current={index === photoIndex}
+                                        onClick={() => setSelected({ slug, index })}
+                                    >
+                                        <img src={item.url} alt="" className={styles.thumbImage} />
+                                    </button>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+
                     <div className={styles.altText}>
                         <img src={eyeIcon} alt="" className={styles.altIcon} />
                         <div>
                             <p className={styles.altTitle}>Що на фото</p>
-                            <p className={styles.altBody}>{example.altText}</p>
+                            <p className={styles.altBody}>{photo.altText}</p>
                         </div>
                     </div>
                 </div>

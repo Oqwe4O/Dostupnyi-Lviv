@@ -61,12 +61,25 @@ model Example {
   categoryId Int
   category   Category   @relation(fields: [categoryId], references: [id])
   reactions  Reaction[]
+  photos     ExamplePhoto[]
 
   createdAt   DateTime  @default(now())
   publishedAt DateTime?
 
   @@index([state, status])
   @@map("examples")
+}
+
+model ExamplePhoto {
+  id        Int     @id @default(autoincrement())
+  exampleId Int
+  example   Example @relation(fields: [exampleId], references: [id], onDelete: Cascade)
+  url       String
+  altText   String?
+  order     Int
+
+  @@index([exampleId])
+  @@map("example_photos")
 }
 
 model Reaction {

@@ -1,5 +1,6 @@
 import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import { MailService } from '../mail/mail.service';
 import { Prisma } from '../generated/prisma/client';
 import { CreateExampleDto } from './dto/create-example.dto';
 import { ReactionDto } from './dto/reaction.dto';
@@ -9,6 +10,7 @@ const PAGE_SIZE = 12;
 
 const EXAMPLE_INCLUDE = {
     category: true,
+    photos: { orderBy: { order: 'asc' } },
     _count: { select: { reactions: true } },
 } satisfies Prisma.ExampleInclude;
 
@@ -39,7 +41,10 @@ function toPublicExample(example: ExampleWithRelations) {
 
 @Injectable()
 export class ExamplesService {
-    constructor(private readonly prisma: PrismaService) {}
+    constructor(
+        private readonly prisma: PrismaService,
+        private readonly mail: MailService,
+    ) {}
 
     async create(dto: CreateExampleDto) {
         const category = await this.prisma.category.findUnique({
@@ -52,12 +57,27 @@ export class ExamplesService {
 
         const photosUrl = `${process.env.SUPABASE_URL}/storage/v1/object/public/photos/`;
 
-        if (!dto.photoUrl.startsWith(photosUrl)) {
+        const { photos = [], ...data } = dto;
+
+        if (![data.photoUrl, ...photos].every((url) => url.startsWith(photosUrl))) {
             throw new BadRequestException('Фото має бути завантажене через форму');
         }
 
         const example = await this.prisma.example.create({
-            data: { ...dto, state: 'pending' },
+            data: {
+                ...data,
+                state: 'pending',
+                photos: { create: photos.map((url, index) => ({ url, order: index })) },
+            },
+        });
+
+        await this.mail.notifyNewExample({
+            id: example.id,
+            title: example.title,
+            address: example.address,
+            description: example.description,
+            category: category.name,
+            photoUrl: example.photoUrl,
         });
 
         return { id: example.id, state: example.state };

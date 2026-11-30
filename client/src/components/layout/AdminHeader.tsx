@@ -38,7 +38,7 @@ export function AdminHeader() {
             <div className={styles.actions}>
                 <a href="/" target="_blank" rel="noreferrer" className={`${buttonStyles.button} ${buttonStyles.ghost} ${styles.siteLink}`}>
                     <img src={externalIcon} alt="" className={buttonStyles.icon} />
-                    <span>Відкрити сайт</span>
+                    <span className={styles.siteLabel}>Відкрити сайт</span>
                     <span className="visually-hidden">(відкриється в новій вкладці)</span>
                 </a>
                 <button

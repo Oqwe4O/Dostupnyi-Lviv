@@ -8,6 +8,7 @@ export type Checks = Record<CheckKey, CheckValue | null>;
 
 export type SuggestForm = {
     photoUrl: string;
+    photos: string[];
     title: string;
     categoryId: string;
     address: string;
@@ -22,6 +23,7 @@ export type FormErrors = Record<string, string | undefined>;
 
 export const EMPTY_FORM: SuggestForm = {
     photoUrl: '',
+    photos: [],
     title: '',
     categoryId: '',
     address: '',
@@ -58,6 +60,7 @@ export function validate(form: SuggestForm) {
 export function toPayload(form: SuggestForm): NewExample {
     return {
         photoUrl: form.photoUrl,
+        photos: form.photos,
         title: form.title.trim(),
         categoryId: Number(form.categoryId),
         address: form.address.trim(),

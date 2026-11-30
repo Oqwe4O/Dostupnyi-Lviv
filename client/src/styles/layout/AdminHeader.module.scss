@@ -16,6 +16,11 @@
   @include mobile {
     padding: var(--space-12) var(--space-8) var(--space-12) var(--space-20);
   }
+
+  @media (max-width: 360px) {
+    gap: var(--space-8);
+    padding-left: var(--space-16);
+  }
 }
 
 .skipLink {
@@ -71,6 +76,10 @@
   font-size: 18px;
   line-height: 24px;
   font-weight: 600;
+
+  @media (max-width: 360px) {
+    font-size: 16px;
+  }
 }
 
 .subtitle {
@@ -84,17 +93,38 @@
   display: flex;
   align-items: center;
   gap: var(--space-8);
+
+  @include mobile {
+    gap: 0;
+  }
 }
 
 .siteLink {
   @include mobile {
-    display: none;
+    width: 44px;
+    padding: 0;
+  }
+}
+
+.siteLabel {
+  @include mobile {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 }
 
 .logout {
   @include mobile {
+    padding: 0 var(--space-12);
     border-color: transparent;
     background-color: transparent;
+  }
+
+  @media (max-width: 360px) {
+    padding: 0 var(--space-8);
   }
 }

@@ -33,7 +33,7 @@ export class ExamplesController {
         return this.examplesService.create(dto);
     }
 
-    @Throttle({ default: { limit: 10, ttl: 60 * 60 * 1000 } })
+    @Throttle({ default: { limit: 30, ttl: 60 * 60 * 1000 } })
     @Post('photo')
     @UseInterceptors(FileInterceptor('photo', { limits: { fileSize: 4 * 1024 * 1024 } }))
     async uploadPhoto(

@@ -1,4 +1,4 @@
-import { IsEnum, IsInt, IsNotEmpty, IsOptional, IsString, IsUrl, Matches, MaxLength } from 'class-validator';
+import { ArrayMaxSize, IsArray, IsEnum, IsInt, IsNotEmpty, IsOptional, IsString, IsUrl, Matches, MaxLength } from 'class-validator';
 import { CheckValue } from '../../generated/prisma/enums';
 
 export class CreateExampleDto {
@@ -22,6 +22,12 @@ export class CreateExampleDto {
 
     @IsUrl()
     photoUrl!: string;
+
+    @IsOptional()
+    @IsArray()
+    @ArrayMaxSize(2)
+    @IsUrl({}, { each: true })
+    photos?: string[];
 
     @IsOptional()
     @IsUrl({ require_protocol: true, protocols: ['http', 'https'] })

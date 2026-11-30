@@ -8,6 +8,7 @@ import { CategoriesModule } from './categories/categories.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { AuthModule } from './auth/auth.module';
 import { StorageModule } from './storage/storage.module';
+import { MailModule } from './mail/mail.module';
 
 @Module({
     imports: [
@@ -18,6 +19,7 @@ import { StorageModule } from './storage/storage.module';
         PrismaModule,
         StorageModule,
         AuthModule,
+        MailModule,
     ],
     controllers: [AppController],
     providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],

@@ -15,6 +15,12 @@ export type Category = {
   name: string;
 };
 
+export type ExamplePhoto = {
+  id: number;
+  url: string;
+  altText: string | null;
+};
+
 export type Example = {
   id: number;
   slug: string;
@@ -23,6 +29,7 @@ export type Example = {
   address: string;
   photoUrl: string;
   altText: string | null;
+  photos: ExamplePhoto[];
   website: string | null;
   instagram: string | null;
   phone: string | null;

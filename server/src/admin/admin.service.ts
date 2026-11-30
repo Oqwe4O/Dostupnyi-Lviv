@@ -3,8 +3,14 @@ import { PrismaService } from '../prisma/prisma.service';
 import { StorageService } from '../storage/storage.service';
 import { State } from '../generated/prisma/enums';
 import { UpdateExampleDto } from './dto/update-example.dto';
+import { Prisma } from '../generated/prisma/client';
 import { getStatus } from './status';
 import { slugify } from './slug';
+
+const EXAMPLE_INCLUDE = {
+    category: true,
+    photos: { orderBy: { order: 'asc' } },
+} satisfies Prisma.ExampleInclude;
 
 @Injectable()
 export class AdminService {
@@ -26,7 +32,8 @@ export class AdminService {
     }
 
     async updateExample(id: number, dto: UpdateExampleDto) {
-        await this.findExampleOrThrow(id);
+        const example = await this.findExampleOrThrow(id);
+        const { photos, ...data } = dto;
 
         if (dto.categoryId) {
             const category = await this.prisma.category.findUnique({
@@ -38,10 +45,31 @@ export class AdminService {
             }
         }
 
+        const oldUrls = example.photos.map((photo) => photo.url);
+
+        if (photos && !photos.every((photo) => oldUrls.includes(photo.url))) {
+            throw new BadRequestException('Можна лише прибрати або підписати фото із заявки');
+        }
+
         const updated = await this.prisma.example.update({
             where: { id },
-            data: dto,
+            data: {
+                ...data,
+                photos: photos && {
+                    deleteMany: {},
+                    create: photos.map((photo, index) => ({ url: photo.url, altText: photo.altText ?? null, order: index })),
+                },
+            },
+            include: EXAMPLE_INCLUDE,
         });
+
+        if (photos) {
+            const newUrls = photos.map((photo) => photo.url);
+
+            for (const url of oldUrls.filter((url) => !newUrls.includes(url))) {
+                await this.storageService.removePhoto(url);
+            }
+        }
 
         if (updated.state !== 'published') {
             return updated;
@@ -50,6 +78,7 @@ export class AdminService {
         return await this.prisma.example.update({
             where: { id },
             data: { status: getStatus(updated) },
+            include: EXAMPLE_INCLUDE,
         });
     }
 
@@ -57,7 +86,10 @@ export class AdminService {
         const example = await this.findExampleOrThrow(id);
 
         await this.prisma.example.delete({ where: { id } });
-        await this.storageService.removePhoto(example.photoUrl);
+
+        for (const url of [example.photoUrl, ...example.photos.map((photo) => photo.url)]) {
+            await this.storageService.removePhoto(url);
+        }
 
         return { ok: true };
     }
@@ -71,6 +103,10 @@ export class AdminService {
 
         if (!example.altText) {
             throw new BadRequestException('Додайте опис фото перед публікацією');
+        }
+
+        if (example.photos.some((photo) => !photo.altText)) {
+            throw new BadRequestException('Додайте опис до кожного фото перед публікацією');
         }
 
         const status = getStatus(example);
@@ -99,7 +135,7 @@ export class AdminService {
     private async findExampleOrThrow(id: number) {
         const example = await this.prisma.example.findUnique({
             where: { id },
-            include: { category: true },
+            include: EXAMPLE_INCLUDE,
         });
 
         if (!example) {

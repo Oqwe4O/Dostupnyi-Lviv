@@ -6,6 +6,7 @@ import buttonStyles from '../styles/ui/Button.module.scss';
 import { BackLink } from '../components/ui/BackLink.tsx';
 import { Notice } from '../components/ui/Notice.tsx';
 import { PhotoUpload } from '../components/ui/PhotoUpload.tsx';
+import { ExtraPhotos, MAX_EXTRA_PHOTOS } from '../components/ui/ExtraPhotos.tsx';
 import { StepHeading } from '../components/ui/StepHeading.tsx';
 import { PhotoTips } from '../components/sections/PhotoTips.tsx';
 import { PlaceFields } from '../components/sections/PlaceFields.tsx';
@@ -43,7 +44,7 @@ export function SuggestPage() {
         },
     });
 
-    const update = (key: keyof Omit<SuggestForm, 'checks'>, value: string) => {
+    const update = (key: keyof Omit<SuggestForm, 'checks' | 'photos'>, value: string) => {
         setForm((prev) => ({ ...prev, [key]: value }));
         setErrors((prev) => ({ ...prev, [key]: undefined }));
     };
@@ -110,6 +111,13 @@ export function SuggestPage() {
                 <section className={styles.section} aria-labelledby="step-photo">
                     <StepHeading id="step-photo" number={1} title="Фото" text="Знімайте з відстані, щоб було видно весь вхід." />
                     <PhotoUpload photoUrl={form.photoUrl} setPhotoUrl={(url) => update('photoUrl', url)} error={errors.photoUrl} />
+                    {form.photoUrl && (
+                        <ExtraPhotos
+                            photos={form.photos}
+                            onAdd={(url) => setForm((prev) => ({ ...prev, photos: [...prev.photos, url].slice(0, MAX_EXTRA_PHOTOS) }))}
+                            onRemove={(url) => setForm((prev) => ({ ...prev, photos: prev.photos.filter((photo) => photo !== url) }))}
+                        />
+                    )}
                 </section>
 
                 <section className={styles.section} aria-labelledby="step-place">

@@ -13,6 +13,7 @@ import { PlaceFields } from '../components/sections/PlaceFields.tsx';
 import { ChecksFields } from '../components/sections/ChecksFields.tsx';
 import { ContactFields } from '../components/sections/ContactFields.tsx';
 import { ModerationActions } from '../components/sections/ModerationActions.tsx';
+import { AdminPhotos } from '../components/sections/AdminPhotos.tsx';
 import { NotFoundPage } from './NotFoundPage.tsx';
 import { STATE_LABELS, adminListUrl, toForm, toPayload } from '../features/examples/moderationForm.ts';
 import type { ModerationForm as Form } from '../features/examples/moderationForm.ts';
@@ -128,7 +129,7 @@ function ModerationForm({ example }: { example: AdminExample }) {
     const failed = mutations.find((m) => m.isError);
     const isBusy = mutations.some((m) => m.isPending);
 
-    const update = (key: keyof Omit<Form, 'checks'>, value: string) => {
+    const update = (key: keyof Omit<Form, 'checks' | 'photos'>, value: string) => {
         setForm((prev) => ({ ...prev, [key]: value }));
         setMessage('');
         setErrors((prev) => ({ ...prev, [key]: undefined }));
@@ -160,6 +161,21 @@ function ModerationForm({ example }: { example: AdminExample }) {
         if (start()) remove.mutate();
     };
 
+    const updatePhotoAlt = (index: number, value: string) => {
+        setForm((prev) => ({
+            ...prev,
+            photos: prev.photos.map((photo, i) => (i === index ? { ...photo, altText: value } : photo)),
+        }));
+        setMessage('');
+        setErrors((prev) => ({ ...prev, [`photo-alt-${index}`]: undefined }));
+    };
+
+    const removePhoto = (index: number) => {
+        setForm((prev) => ({ ...prev, photos: prev.photos.filter((_, i) => i !== index) }));
+        setMessage('');
+        setErrors({});
+    };
+
     const updateCheck = (key: CheckKey, value: CheckValue) => {
         setForm((prev) => ({ ...prev, checks: { ...prev.checks, [key]: value } }));
         setMessage('');
@@ -169,6 +185,18 @@ function ModerationForm({ example }: { example: AdminExample }) {
         if (!form.altText.trim()) {
             setAltError('Додайте опис фото перед публікацією');
             document.getElementById('altText')?.focus();
+            return;
+        }
+
+        const photoErrors: FormErrors = {};
+
+        form.photos.forEach((photo, index) => {
+            if (!photo.altText.trim()) photoErrors[`photo-alt-${index}`] = 'Додайте опис фото перед публікацією';
+        });
+
+        if (Object.keys(photoErrors).length > 0) {
+            setErrors(photoErrors);
+            document.getElementById(Object.keys(photoErrors)[0])?.focus();
             return;
         }
 
@@ -203,6 +231,13 @@ function ModerationForm({ example }: { example: AdminExample }) {
                         maxLength={300}
                         error={altError}
                     />
+
+                    {form.photos.length > 0 && (
+                        <section className={styles.section} aria-labelledby="photos-title">
+                            <h2 id="photos-title">Додаткові фото</h2>
+                            <AdminPhotos photos={form.photos} errors={errors} onAltChange={updatePhotoAlt} onRemove={removePhoto} />
+                        </section>
+                    )}
 
                     <section className={styles.section} aria-labelledby="place-title">
                         <h2 id="place-title">Про місце</h2>

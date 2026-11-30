@@ -12,7 +12,7 @@ export function Footer() {
             <div className={styles.feedback}>
                 <h2 className={styles.title}>Знайшли барʼєр на сайті?</h2>
                 <div className={styles.contact}>
-                    <a href="mailto:team@example.org" className={styles.link}>Напишіть команді: team@example.org</a>
+                    <a href="mailto:dostupnyi.lviv@proton.me" className={styles.link}>Напишіть команді: dostupnyi.lviv@proton.me</a>
                     <p className={styles.note}>Відповідаємо протягом кількох днів.</p>
                 </div>
             </div>
