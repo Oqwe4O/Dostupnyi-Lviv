@@ -63,6 +63,7 @@ function ExamplesCatalog() {
         getNextPageParam: (lastPage) => (lastPage.hasMore ? lastPage.page + 1 : undefined),
         placeholderData: keepPreviousData,
         retry: 1,
+        refetchInterval: 30_000,
     });
 
     const { data: categories = [] } = useQuery({

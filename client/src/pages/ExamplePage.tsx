@@ -33,6 +33,7 @@ export function ExamplePage() {
         queryKey: ['example', slug],
         queryFn: () => new FetchService().getExample(slug),
         enabled: !!slug,
+        refetchInterval: 30_000,
         retry: (count, err) => !(isAxiosError(err) && err.response?.status === 404) && count < 2,
     });
 

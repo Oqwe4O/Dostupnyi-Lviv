@@ -9,6 +9,7 @@ export function useStats() {
         queryKey: ['stats'],
         queryFn: () => new FetchService().getExamples(),
         select: (response) => response.stats,
+        refetchInterval: 30_000,
     });
 
     return data ?? EMPTY_STATS;

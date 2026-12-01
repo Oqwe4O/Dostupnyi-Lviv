@@ -21,6 +21,7 @@ export function AdminRequestsPage() {
     const { data: examples = [], isLoading, isError, refetch } = useQuery({
         queryKey: ['admin', 'examples', state],
         queryFn: () => new AdminService().getExamples(state),
+        refetchInterval: 30_000,
     });
 
     return (

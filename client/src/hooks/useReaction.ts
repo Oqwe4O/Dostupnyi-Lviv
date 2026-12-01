@@ -19,11 +19,13 @@ export function useReaction(id: number, initialCount: number, onReacted?: () => 
             const service = new FetchService();
             return remove ? service.removeReaction(id, getDeviceId()) : service.addReaction(id, getDeviceId());
         },
-        onSuccess: (_data, remove) => {
+        onSuccess: async (_data, remove) => {
             setActive(!remove);
             if (!remove) onReacted?.();
-            queryClient.invalidateQueries({ queryKey: ['examples'] });
-            queryClient.invalidateQueries({ queryKey: ['example'] });
+            await Promise.all([
+                queryClient.invalidateQueries({ queryKey: ['examples'] }),
+                queryClient.invalidateQueries({ queryKey: ['example'] }),
+            ]);
         },
         onError: (error, remove) => {
             if (!remove && isAxiosError(error) && error.response?.status === 409) setActive(true);
@@ -36,7 +38,7 @@ export function useReaction(id: number, initialCount: number, onReacted?: () => 
     };
 
     return {
-        count: mutation.data?.reactions ?? initialCount,
+        count: mutation.isPending ? initialCount + (mutation.variables ? -1 : 1) : initialCount,
         isActive,
         isPending: mutation.isPending,
         toggle,

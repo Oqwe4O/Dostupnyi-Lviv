@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import styles from '../../styles/layout/Footer.module.scss';
 import logo from '../../assets/logo/ucu-logo-white.svg';
 
@@ -6,7 +7,10 @@ export function Footer() {
         <footer className={styles.footer}>
             <div className={styles.about}>
                 <img src={logo} alt="Український католицький університет" className={styles.logo} />
-                <p className={styles.credit}>Проєкт студентів УКУ в межах курсу «Інклюзія без ілюзії», 2026.</p>
+                <div className={styles.aboutText}>
+                    <p className={styles.credit}>Проєкт студентів УКУ в межах курсу «Інклюзія без ілюзії», 2026.</p>
+                    <Link to="/admin" className={styles.adminLink}>Вхід для модераторів</Link>
+                </div>
             </div>
 
             <div className={styles.feedback}>

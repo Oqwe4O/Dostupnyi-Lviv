@@ -53,6 +53,32 @@
   }
 }
 
+.aboutText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.adminLink {
+  padding: 3px 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-text-on-brand);
+  opacity: 0.85;
+  text-underline-offset: 3px;
+
+  @media (hover: hover) {
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  &:focus-visible {
+    outline-color: var(--color-text-on-brand);
+  }
+}
+
 .title {
   font-size: 18px;
   line-height: 24px;
