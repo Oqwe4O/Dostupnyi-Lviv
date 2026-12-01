@@ -35,6 +35,11 @@ export class MailService {
         const siteUrl = domain ? `https://${domain}` : 'http://localhost:5173';
         const link = `${siteUrl}/admin/examples/${example.id}`;
 
+        const description = example.description
+            ? `<p style="margin: 0 0 4px;"><b>Опис:</b></p>
+                <p style="margin: 0 0 16px;">${escapeHtml(example.description).replace(/\n/g, '<br>')}</p>`
+            : '';
+
         const html = `
             <div style="font-family: Arial, sans-serif; font-size: 15px; line-height: 1.5; color: #222222;">
                 <p style="margin: 0 0 4px; color: #7f1716; font-weight: bold;">Нова заявка на сайті</p>
@@ -43,8 +48,7 @@ export class MailService {
                 <p style="margin: 0;"><b>Категорія:</b> ${escapeHtml(example.category)}</p>
                 <p style="margin: 0 0 16px;"><b>Адреса:</b> ${escapeHtml(example.address)}</p>
 
-                <p style="margin: 0 0 4px;"><b>Опис:</b></p>
-                <p style="margin: 0 0 16px;">${escapeHtml(example.description).replace(/\n/g, '<br>')}</p>
+                ${description}
 
                 <p style="margin: 0;">
                     <a href="${link}" style="color: #7f1716;">Відкрити в адмінці</a>

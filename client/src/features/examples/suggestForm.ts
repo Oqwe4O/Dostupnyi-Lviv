@@ -34,13 +34,12 @@ export const EMPTY_FORM: SuggestForm = {
     checks: { entrance: null, handrails: null, width: null, threshold: null, door: null, callButton: null },
 };
 
-export function validatePlace(values: { title: string; categoryId: string; address: string; description: string }) {
+export function validatePlace(values: { title: string; categoryId: string; address: string }) {
     const errors: FormErrors = {};
 
     if (!values.title.trim()) errors.title = 'Вкажіть назву місця';
     if (!values.categoryId) errors.categoryId = 'Оберіть категорію зі списку';
     if (!values.address.trim()) errors.address = 'Вкажіть адресу';
-    if (!values.description.trim()) errors.description = 'Опишіть, що саме вдале чи невдале';
 
     return errors;
 }

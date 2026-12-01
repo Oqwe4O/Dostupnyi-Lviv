@@ -123,20 +123,22 @@ export function ExamplePage() {
                         </ul>
                     )}
 
-                    <div className={styles.altText}>
-                        <img src={eyeIcon} alt="" className={styles.altIcon} />
-                        <div>
-                            <p className={styles.altTitle}>Що на фото</p>
-                            <p className={styles.altBody}>{photo.altText}</p>
+                    {photo.altText && (
+                        <div className={styles.altText}>
+                            <img src={eyeIcon} alt="" className={styles.altIcon} />
+                            <div>
+                                <p className={styles.altTitle}>Що на фото</p>
+                                <p className={styles.altBody}>{photo.altText}</p>
+                            </div>
                         </div>
-                    </div>
+                    )}
                 </div>
 
                 <div className={`${styles.info} ${styles.summary}`}>
                     <StatusBadge status={example.status} />
                     <p className={styles.category}>{example.category.name}</p>
                     <h1>{example.title}</h1>
-                    <p className={styles.description}>{example.description}</p>
+                    {example.description && <p className={styles.description}>{example.description}</p>}
                 </div>
 
                 <div className={`${styles.info} ${styles.checks}`}>

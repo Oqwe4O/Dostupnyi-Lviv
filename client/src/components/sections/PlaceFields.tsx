@@ -58,6 +58,7 @@ export function PlaceFields({ values, categories, onChange, errors = {} }: Place
                 value={values.description}
                 setValue={(value) => onChange('description', value)}
                 placeholder="Що саме вдале чи невдале? Напр., пандус крутий і без поручнів"
+                helper="Необов’язково"
                 multiline
                 maxLength={1000}
                 error={errors.description}

@@ -62,7 +62,6 @@ function ModerationForm({ example }: { example: AdminExample }) {
     const service = new AdminService();
 
     const [form, setForm] = useState(() => toForm(example));
-    const [altError, setAltError] = useState('');
     const [errors, setErrors] = useState<FormErrors>({});
     const busy = useRef(false);
     const [isEditingChecks, setIsEditingChecks] = useState(false);
@@ -133,7 +132,6 @@ function ModerationForm({ example }: { example: AdminExample }) {
         setForm((prev) => ({ ...prev, [key]: value }));
         setMessage('');
         setErrors((prev) => ({ ...prev, [key]: undefined }));
-        if (key === 'altText') setAltError('');
     };
 
     const hasErrors = () => {
@@ -167,13 +165,11 @@ function ModerationForm({ example }: { example: AdminExample }) {
             photos: prev.photos.map((photo, i) => (i === index ? { ...photo, altText: value } : photo)),
         }));
         setMessage('');
-        setErrors((prev) => ({ ...prev, [`photo-alt-${index}`]: undefined }));
     };
 
     const removePhoto = (index: number) => {
         setForm((prev) => ({ ...prev, photos: prev.photos.filter((_, i) => i !== index) }));
         setMessage('');
-        setErrors({});
     };
 
     const updateCheck = (key: CheckKey, value: CheckValue) => {
@@ -182,24 +178,6 @@ function ModerationForm({ example }: { example: AdminExample }) {
     };
 
     const handlePublish = () => {
-        if (!form.altText.trim()) {
-            setAltError('Додайте опис фото перед публікацією');
-            document.getElementById('altText')?.focus();
-            return;
-        }
-
-        const photoErrors: FormErrors = {};
-
-        form.photos.forEach((photo, index) => {
-            if (!photo.altText.trim()) photoErrors[`photo-alt-${index}`] = 'Додайте опис фото перед публікацією';
-        });
-
-        if (Object.keys(photoErrors).length > 0) {
-            setErrors(photoErrors);
-            document.getElementById(Object.keys(photoErrors)[0])?.focus();
-            return;
-        }
-
         if (hasErrors() || !start()) return;
         publish.mutate();
     };
@@ -226,16 +204,15 @@ function ModerationForm({ example }: { example: AdminExample }) {
                         value={form.altText}
                         setValue={(value) => update('altText', value)}
                         placeholder="Напр., вузькі сходи на три сходинки і крутий пандус без поручнів"
-                        helper="Обов’язково перед публікацією. Опишіть, що видно на фото"
+                        helper="Необов’язково. Опишіть, що видно на фото"
                         multiline
                         maxLength={300}
-                        error={altError}
                     />
 
                     {form.photos.length > 0 && (
                         <section className={styles.section} aria-labelledby="photos-title">
                             <h2 id="photos-title">Додаткові фото</h2>
-                            <AdminPhotos photos={form.photos} errors={errors} onAltChange={updatePhotoAlt} onRemove={removePhoto} />
+                            <AdminPhotos photos={form.photos} onAltChange={updatePhotoAlt} onRemove={removePhoto} />
                         </section>
                     )}
 

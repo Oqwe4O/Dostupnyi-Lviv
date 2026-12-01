@@ -7,10 +7,10 @@ export class CreateExampleDto {
     @MaxLength(100)
     title!: string;
 
+    @IsOptional()
     @IsString()
-    @IsNotEmpty()
     @MaxLength(1000)
-    description!: string;
+    description?: string;
 
     @IsString()
     @IsNotEmpty()

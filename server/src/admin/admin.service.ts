@@ -101,14 +101,6 @@ export class AdminService {
             throw new BadRequestException('Приклад уже опублікований');
         }
 
-        if (!example.altText) {
-            throw new BadRequestException('Додайте опис фото перед публікацією');
-        }
-
-        if (example.photos.some((photo) => !photo.altText)) {
-            throw new BadRequestException('Додайте опис до кожного фото перед публікацією');
-        }
-
         const status = getStatus(example);
         const slug = example.slug ?? (await this.createUniqueSlug(example.title));
 

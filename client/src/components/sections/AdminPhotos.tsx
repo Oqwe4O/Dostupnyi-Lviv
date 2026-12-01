@@ -2,16 +2,14 @@ import styles from '../../styles/sections/AdminPhotos.module.scss';
 import buttonStyles from '../../styles/ui/Button.module.scss';
 import { TextField } from '../ui/TextField.tsx';
 import type { PhotoForm } from '../../features/examples/moderationForm.ts';
-import type { FormErrors } from '../../features/examples/suggestForm.ts';
 
 interface AdminPhotosProps {
     photos: PhotoForm[];
-    errors: FormErrors;
     onAltChange: (index: number, value: string) => void;
     onRemove: (index: number) => void;
 }
 
-export function AdminPhotos({ photos, errors, onAltChange, onRemove }: AdminPhotosProps) {
+export function AdminPhotos({ photos, onAltChange, onRemove }: AdminPhotosProps) {
     return (
         <ul className={styles.list}>
             {photos.map((photo, index) => (
@@ -24,9 +22,9 @@ export function AdminPhotos({ photos, errors, onAltChange, onRemove }: AdminPhot
                             value={photo.altText}
                             setValue={(value) => onAltChange(index, value)}
                             placeholder="Напр., двері відчиняються назовні, поріг близько 3 см"
+                            helper="Необов’язково"
                             multiline
                             maxLength={300}
-                            error={errors[`photo-alt-${index}`]}
                         />
                         <button
                             type="button"

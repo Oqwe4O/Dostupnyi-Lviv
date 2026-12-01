@@ -34,7 +34,7 @@ export function ExampleCard({ example }: ExampleCardProps) {
             <div className={styles.body}>
                 <p className={styles.category}>{example.category.name}</p>
                 <h2 className={styles.title}>{example.title}</h2>
-                <p className={styles.description}>{example.description}</p>
+                {example.description && <p className={styles.description}>{example.description}</p>}
 
                 <p className={styles.address}>
                     <img src={pinIcon} alt="" className={styles.addressIcon} />

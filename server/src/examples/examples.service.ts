@@ -66,6 +66,7 @@ export class ExamplesService {
         const example = await this.prisma.example.create({
             data: {
                 ...data,
+                description: data.description?.trim() ?? '',
                 state: 'pending',
                 photos: { create: photos.map((url, index) => ({ url, order: index })) },
             },
